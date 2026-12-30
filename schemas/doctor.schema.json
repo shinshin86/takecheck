@@ -1,0 +1,90 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://takecheck.local/schemas/doctor.schema.json",
+  "allOf": [
+    {
+      "$ref": "response.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "command": {
+          "const": "doctor"
+        }
+      },
+      "if": {
+        "properties": {
+          "ok": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "anyOf": [
+              {
+                "type": "object",
+                "required": [
+                  "os",
+                  "arch",
+                  "memory_bytes",
+                  "free_bytes",
+                  "metal",
+                  "model",
+                  "build_id",
+                  "frame_extraction_available"
+                ],
+                "properties": {
+                  "os": {
+                    "type": "string"
+                  },
+                  "arch": {
+                    "const": "arm64"
+                  },
+                  "memory_bytes": {
+                    "type": "integer"
+                  },
+                  "free_bytes": {
+                    "type": "integer"
+                  },
+                  "metal": {
+                    "type": "string"
+                  },
+                  "model": {
+                    "type": "object",
+                    "required": [
+                      "verified"
+                    ],
+                    "properties": {
+                      "verified": {
+                        "type": "boolean"
+                      }
+                    }
+                  },
+                  "build_id": {
+                    "type": "string"
+                  },
+                  "frame_extraction_available": {
+                    "type": "boolean"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "help"
+                ],
+                "properties": {
+                  "help": {
+                    "type": "string"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

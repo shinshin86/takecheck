@@ -1,0 +1,147 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://takecheck.local/schemas/analyze.schema.json",
+  "allOf": [
+    {
+      "$ref": "response.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "command": {
+          "const": "analyze"
+        }
+      },
+      "if": {
+        "properties": {
+          "ok": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "anyOf": [
+              {
+                "type": "object",
+                "required": [
+                  "source",
+                  "frame_count",
+                  "duration_s",
+                  "summary",
+                  "observed_frames",
+                  "timeline",
+                  "artifacts",
+                  "cache_hit"
+                ],
+                "properties": {
+                  "source": {
+                    "type": "string",
+                    "pattern": "^/"
+                  },
+                  "frame_count": {
+                    "type": "integer"
+                  },
+                  "duration_s": {
+                    "type": "number"
+                  },
+                  "summary": {
+                    "type": "string"
+                  },
+                  "observed_frames": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    }
+                  },
+                  "timeline": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "interval_s",
+                        "frames",
+                        "movement",
+                        "subject",
+                        "camera",
+                        "lighting"
+                      ],
+                      "properties": {
+                        "interval_s": {
+                          "type": "array",
+                          "items": {
+                            "type": "number"
+                          }
+                        },
+                        "frames": {
+                          "type": "array",
+                          "items": {
+                            "type": "integer"
+                          }
+                        },
+                        "movement": {
+                          "type": "string"
+                        },
+                        "subject": {
+                          "type": "string"
+                        },
+                        "camera": {
+                          "type": "string"
+                        },
+                        "lighting": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "artifacts": {
+                    "type": "object",
+                    "required": [
+                      "overview",
+                      "timeline",
+                      "motion",
+                      "analysis"
+                    ],
+                    "properties": {
+                      "overview": {
+                        "type": "string",
+                        "pattern": "^/"
+                      },
+                      "timeline": {
+                        "type": "string",
+                        "pattern": "^/"
+                      },
+                      "motion": {
+                        "type": "string",
+                        "pattern": "^/"
+                      },
+                      "analysis": {
+                        "type": "string",
+                        "pattern": "^/"
+                      }
+                    }
+                  },
+                  "cache_hit": {
+                    "type": "boolean"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "help"
+                ],
+                "properties": {
+                  "help": {
+                    "type": "string"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

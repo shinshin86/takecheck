@@ -1,0 +1,38 @@
+{
+  "command": "diff",
+  "data": {
+    "absolute": "/work/74-75-diff.png",
+    "decoder": "hardware",
+    "duration_s": 6,
+    "frame_count": 150,
+    "frames": [
+      {
+        "duration": 40,
+        "duration_timescale": 1000,
+        "frame": 74,
+        "path": "/work/f000074.png",
+        "pts": 2960,
+        "time_s": 2.96,
+        "timescale": 1000
+      },
+      {
+        "duration": 40,
+        "duration_timescale": 1000,
+        "frame": 75,
+        "path": "/work/f000075.png",
+        "pts": 3000,
+        "time_s": 3,
+        "timescale": 1000
+      }
+    ],
+    "index_hit": true,
+    "luma_diff": 0.052474,
+    "pair": "/work/74-75-pair.png",
+    "seek_fallback": false,
+    "source": "/work/turn.mp4"
+  },
+  "error": null,
+  "ok": true,
+  "schema_version": 1,
+  "warnings": []
+}

@@ -1,0 +1,16 @@
+{
+  "command": "cache",
+  "data": {
+    "analysis_bytes": 0,
+    "cache_bytes": 0,
+    "explicit_bytes": 0,
+    "limit_bytes": 5000000000,
+    "removed_bytes": 0,
+    "support_bytes": 0,
+    "total_bytes": 0
+  },
+  "error": null,
+  "ok": true,
+  "schema_version": 1,
+  "warnings": []
+}

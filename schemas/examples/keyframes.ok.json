@@ -1,0 +1,137 @@
+{
+  "command": "keyframes",
+  "data": {
+    "cache_hit": true,
+    "decoder": "hardware",
+    "duration_s": 6,
+    "frame_count": 150,
+    "frames": [
+      {
+        "duration": 40,
+        "duration_timescale": 1000,
+        "frame": 0,
+        "path": "/work/f000000.jpg",
+        "pts": 0,
+        "reason": "first",
+        "time_s": 0,
+        "timescale": 1000
+      },
+      {
+        "duration": 40,
+        "duration_timescale": 1000,
+        "frame": 29,
+        "path": "/work/f000029.jpg",
+        "pts": 1160,
+        "reason": "uniform",
+        "time_s": 1.16,
+        "timescale": 1000
+      },
+      {
+        "duration": 40,
+        "duration_timescale": 1000,
+        "frame": 32,
+        "path": "/work/f000032.jpg",
+        "pts": 1280,
+        "reason": "motion_peak",
+        "time_s": 1.28,
+        "timescale": 1000
+      },
+      {
+        "duration": 40,
+        "duration_timescale": 1000,
+        "frame": 59,
+        "path": "/work/f000059.jpg",
+        "pts": 2360,
+        "reason": "uniform",
+        "time_s": 2.36,
+        "timescale": 1000
+      },
+      {
+        "duration": 40,
+        "duration_timescale": 1000,
+        "frame": 64,
+        "path": "/work/f000064.jpg",
+        "pts": 2560,
+        "reason": "motion_peak",
+        "time_s": 2.56,
+        "timescale": 1000
+      },
+      {
+        "duration": 40,
+        "duration_timescale": 1000,
+        "frame": 74,
+        "path": "/work/f000074.jpg",
+        "pts": 2960,
+        "reason": "before_cut_candidate",
+        "time_s": 2.96,
+        "timescale": 1000
+      },
+      {
+        "duration": 40,
+        "duration_timescale": 1000,
+        "frame": 75,
+        "path": "/work/f000075.jpg",
+        "pts": 3000,
+        "reason": "cut_candidate",
+        "time_s": 3,
+        "timescale": 1000
+      },
+      {
+        "duration": 40,
+        "duration_timescale": 1000,
+        "frame": 80,
+        "path": "/work/f000080.jpg",
+        "pts": 3200,
+        "reason": "motion_peak",
+        "time_s": 3.2,
+        "timescale": 1000
+      },
+      {
+        "duration": 40,
+        "duration_timescale": 1000,
+        "frame": 89,
+        "path": "/work/f000089.jpg",
+        "pts": 3560,
+        "reason": "uniform",
+        "time_s": 3.56,
+        "timescale": 1000
+      },
+      {
+        "duration": 40,
+        "duration_timescale": 1000,
+        "frame": 119,
+        "path": "/work/f000119.jpg",
+        "pts": 4760,
+        "reason": "uniform",
+        "time_s": 4.76,
+        "timescale": 1000
+      },
+      {
+        "duration": 40,
+        "duration_timescale": 1000,
+        "frame": 128,
+        "path": "/work/f000128.jpg",
+        "pts": 5120,
+        "reason": "motion_peak",
+        "time_s": 5.12,
+        "timescale": 1000
+      },
+      {
+        "duration": 40,
+        "duration_timescale": 1000,
+        "frame": 149,
+        "path": "/work/f000149.jpg",
+        "pts": 5960,
+        "reason": "last",
+        "time_s": 5.96,
+        "timescale": 1000
+      }
+    ],
+    "index_hit": true,
+    "source": "/work/turn.mp4"
+  },
+  "error": null,
+  "ok": true,
+  "schema_version": 1,
+  "warnings": []
+}

@@ -1,0 +1,157 @@
+{
+  "command": "verify",
+  "data": {
+    "analysis_hit": true,
+    "artifacts": {
+      "analysis": "/work/analysis.json",
+      "motion": "/work/motion.json",
+      "overview": "/work/overview.jpg",
+      "timeline": "/work/timeline.json",
+      "verification": "/work/verification.json"
+    },
+    "cache_hit": true,
+    "checks": [
+      {
+        "action": "悲しげな雰囲気",
+        "camera": false,
+        "evidence": [],
+        "id": "c03",
+        "interval_s": [
+          0,
+          1.999
+        ],
+        "negative": false,
+        "order": null,
+        "quote": "悲しげな雰囲気",
+        "reason": "感情や印象には解釈が伴います",
+        "specified_times": [],
+        "target": null,
+        "temporal": false,
+        "verdict": "review"
+      },
+      {
+        "action": "聞こえる",
+        "camera": false,
+        "evidence": [],
+        "id": "c02",
+        "interval_s": [
+          0,
+          1.999
+        ],
+        "negative": false,
+        "order": null,
+        "quote": "男性の声が聞こえる",
+        "reason": "音声の内容や因果関係は検証対象外です",
+        "specified_times": [],
+        "target": "男性の声",
+        "temporal": false,
+        "verdict": "unknown"
+      },
+      {
+        "action": "映る",
+        "camera": false,
+        "evidence": [
+          {
+            "duration": 42,
+            "duration_timescale": 1000,
+            "frame": 23,
+            "path": "/work/f000023.png",
+            "pts": 958,
+            "time_s": 0.958,
+            "timescale": 1000
+          },
+          {
+            "duration": 42,
+            "duration_timescale": 1000,
+            "frame": 24,
+            "path": "/work/f000024.png",
+            "pts": 1000,
+            "time_s": 1,
+            "timescale": 1000
+          }
+        ],
+        "evidence_source": "measured_colour",
+        "id": "c01",
+        "interval_s": [
+          0.958,
+          1.042
+        ],
+        "negative": false,
+        "order": [
+          "赤",
+          "の後に",
+          "青が映る"
+        ],
+        "quote": "赤の後に青が映る",
+        "reason": "全コマの色を測定し、画面の大部分が赤から青へ変わることを確認しました",
+        "specified_times": [],
+        "target": "赤の後に青",
+        "temporal": true,
+        "transition_frame": 24,
+        "verdict": "match"
+      }
+    ],
+    "decoder": "hardware",
+    "duration_s": 1.999,
+    "frame_count": 48,
+    "model_revision": "8d43d974efc48399cb58957ad49c8b26bf5a109c",
+    "observed_frames": [
+      0,
+      6,
+      13,
+      15,
+      23,
+      24,
+      31,
+      47
+    ],
+    "review_intervals_s": [
+      [
+        0,
+        1.999
+      ]
+    ],
+    "sampling": "discrete",
+    "source": "/work/red-blue.mp4",
+    "summary": "背景色が赤から青に変化する。",
+    "timeline": [
+      {
+        "camera": "固定",
+        "end": "{\"frame_id\": \"Frame #47 at 1.958s\"}",
+        "frames": [
+          0,
+          47
+        ],
+        "framing": "画面全体が背景色で満たされている。",
+        "interval_s": [
+          0,
+          1.999
+        ],
+        "lighting": "均一",
+        "movement": "背景色が赤から青へ変化。",
+        "observed_frames": [
+          0,
+          6,
+          13,
+          15,
+          23,
+          24,
+          31,
+          47
+        ],
+        "precision": "sampled",
+        "start": "{\"frame_id\": \"Frame #0 at 0.0s\"}",
+        "subject": "背景色",
+        "summary": "背景色が赤から青に変化する。",
+        "time_uncertainty_s": 0.666,
+        "uncertain": "なし"
+      }
+    ],
+    "uncovered_intervals_s": [],
+    "verdict": "review"
+  },
+  "error": null,
+  "ok": true,
+  "schema_version": 1,
+  "warnings": []
+}

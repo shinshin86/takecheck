@@ -1,0 +1,19 @@
+{
+  "command": "info",
+  "data": {
+    "audio": false,
+    "codec": "H.264",
+    "duration_s": 6,
+    "frame_count": null,
+    "hardware_supported": true,
+    "height": 180,
+    "nominal_fps": 25,
+    "rotation": 0,
+    "source": "/work/turn.mp4",
+    "width": 320
+  },
+  "error": null,
+  "ok": true,
+  "schema_version": 1,
+  "warnings": []
+}

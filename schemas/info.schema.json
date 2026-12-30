@@ -1,0 +1,90 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://takecheck.local/schemas/info.schema.json",
+  "allOf": [
+    {
+      "$ref": "response.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "command": {
+          "const": "info"
+        }
+      },
+      "if": {
+        "properties": {
+          "ok": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "anyOf": [
+              {
+                "type": "object",
+                "required": [
+                  "source",
+                  "codec",
+                  "width",
+                  "height",
+                  "rotation",
+                  "nominal_fps",
+                  "duration_s",
+                  "audio",
+                  "frame_count"
+                ],
+                "properties": {
+                  "source": {
+                    "type": "string",
+                    "pattern": "^/"
+                  },
+                  "codec": {
+                    "type": "string"
+                  },
+                  "width": {
+                    "type": "integer"
+                  },
+                  "height": {
+                    "type": "integer"
+                  },
+                  "rotation": {
+                    "type": "integer"
+                  },
+                  "nominal_fps": {
+                    "type": "number"
+                  },
+                  "duration_s": {
+                    "type": "number"
+                  },
+                  "audio": {
+                    "type": "boolean"
+                  },
+                  "frame_count": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "help"
+                ],
+                "properties": {
+                  "help": {
+                    "type": "string"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

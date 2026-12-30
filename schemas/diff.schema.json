@@ -1,0 +1,113 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://takecheck.local/schemas/diff.schema.json",
+  "allOf": [
+    {
+      "$ref": "response.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "command": {
+          "const": "diff"
+        }
+      },
+      "if": {
+        "properties": {
+          "ok": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "anyOf": [
+              {
+                "type": "object",
+                "required": [
+                  "source",
+                  "frame_count",
+                  "duration_s",
+                  "frames",
+                  "pair",
+                  "absolute",
+                  "luma_diff"
+                ],
+                "properties": {
+                  "source": {
+                    "type": "string",
+                    "pattern": "^/"
+                  },
+                  "frame_count": {
+                    "type": "integer"
+                  },
+                  "duration_s": {
+                    "type": "number"
+                  },
+                  "frames": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "frame",
+                        "pts",
+                        "timescale",
+                        "time_s",
+                        "path"
+                      ],
+                      "properties": {
+                        "frame": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "pts": {
+                          "type": "integer"
+                        },
+                        "timescale": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "time_s": {
+                          "type": "number"
+                        },
+                        "path": {
+                          "type": "string",
+                          "pattern": "^/"
+                        }
+                      }
+                    }
+                  },
+                  "pair": {
+                    "type": "string",
+                    "pattern": "^/"
+                  },
+                  "absolute": {
+                    "type": "string",
+                    "pattern": "^/"
+                  },
+                  "luma_diff": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "help"
+                ],
+                "properties": {
+                  "help": {
+                    "type": "string"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

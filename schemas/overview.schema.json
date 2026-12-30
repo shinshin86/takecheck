@@ -1,0 +1,97 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://takecheck.local/schemas/overview.schema.json",
+  "allOf": [
+    {
+      "$ref": "response.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "command": {
+          "const": "overview"
+        }
+      },
+      "if": {
+        "properties": {
+          "ok": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "anyOf": [
+              {
+                "type": "object",
+                "required": [
+                  "source",
+                  "frame_count",
+                  "duration_s",
+                  "cells",
+                  "path"
+                ],
+                "properties": {
+                  "source": {
+                    "type": "string",
+                    "pattern": "^/"
+                  },
+                  "frame_count": {
+                    "type": "integer"
+                  },
+                  "duration_s": {
+                    "type": "number"
+                  },
+                  "cells": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "frame",
+                        "pts",
+                        "timescale",
+                        "time_s"
+                      ],
+                      "properties": {
+                        "frame": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "pts": {
+                          "type": "integer"
+                        },
+                        "timescale": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "time_s": {
+                          "type": "number"
+                        }
+                      }
+                    }
+                  },
+                  "path": {
+                    "type": "string",
+                    "pattern": "^/"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "help"
+                ],
+                "properties": {
+                  "help": {
+                    "type": "string"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

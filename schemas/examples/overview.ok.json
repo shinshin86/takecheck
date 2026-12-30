@@ -1,0 +1,114 @@
+{
+  "command": "overview",
+  "data": {
+    "cache_hit": true,
+    "cells": [
+      {
+        "duration": 40,
+        "duration_timescale": 1000,
+        "frame": 0,
+        "pts": 0,
+        "time_s": 0,
+        "timescale": 1000
+      },
+      {
+        "duration": 40,
+        "duration_timescale": 1000,
+        "frame": 13,
+        "pts": 520,
+        "time_s": 0.52,
+        "timescale": 1000
+      },
+      {
+        "duration": 40,
+        "duration_timescale": 1000,
+        "frame": 27,
+        "pts": 1080,
+        "time_s": 1.08,
+        "timescale": 1000
+      },
+      {
+        "duration": 40,
+        "duration_timescale": 1000,
+        "frame": 40,
+        "pts": 1600,
+        "time_s": 1.6,
+        "timescale": 1000
+      },
+      {
+        "duration": 40,
+        "duration_timescale": 1000,
+        "frame": 54,
+        "pts": 2160,
+        "time_s": 2.16,
+        "timescale": 1000
+      },
+      {
+        "duration": 40,
+        "duration_timescale": 1000,
+        "frame": 67,
+        "pts": 2680,
+        "time_s": 2.68,
+        "timescale": 1000
+      },
+      {
+        "duration": 40,
+        "duration_timescale": 1000,
+        "frame": 81,
+        "pts": 3240,
+        "time_s": 3.24,
+        "timescale": 1000
+      },
+      {
+        "duration": 40,
+        "duration_timescale": 1000,
+        "frame": 94,
+        "pts": 3760,
+        "time_s": 3.76,
+        "timescale": 1000
+      },
+      {
+        "duration": 40,
+        "duration_timescale": 1000,
+        "frame": 108,
+        "pts": 4320,
+        "time_s": 4.32,
+        "timescale": 1000
+      },
+      {
+        "duration": 40,
+        "duration_timescale": 1000,
+        "frame": 121,
+        "pts": 4840,
+        "time_s": 4.84,
+        "timescale": 1000
+      },
+      {
+        "duration": 40,
+        "duration_timescale": 1000,
+        "frame": 135,
+        "pts": 5400,
+        "time_s": 5.4,
+        "timescale": 1000
+      },
+      {
+        "duration": 40,
+        "duration_timescale": 1000,
+        "frame": 149,
+        "pts": 5960,
+        "time_s": 5.96,
+        "timescale": 1000
+      }
+    ],
+    "decoder": "hardware",
+    "duration_s": 6,
+    "frame_count": 150,
+    "index_hit": true,
+    "path": "/work/overview.jpg",
+    "source": "/work/turn.mp4"
+  },
+  "error": null,
+  "ok": true,
+  "schema_version": 1,
+  "warnings": []
+}

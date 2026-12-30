@@ -1,0 +1,106 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://takecheck.local/schemas/scan.schema.json",
+  "definitions": {
+    "xy": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {"type": "number"}
+    },
+    "region": {
+      "type": "object",
+      "required": ["direction", "frames", "interval_s", "start", "end", "screen_delta",
+                   "relative_delta", "steps", "support", "path"],
+      "properties": {
+        "direction": {"enum": ["left", "right", "up", "down"]},
+        "frames": {
+          "type": "array", "minItems": 3, "maxItems": 3,
+          "items": {"type": "integer", "minimum": 0}
+        },
+        "interval_s": {"$ref": "#/definitions/xy"},
+        "start": {"$ref": "#/definitions/xy"},
+        "end": {"$ref": "#/definitions/xy"},
+        "screen_delta": {"$ref": "#/definitions/xy"},
+        "relative_delta": {"anyOf": [{"$ref": "#/definitions/xy"}, {"type": "null"}]},
+        "steps": {"type": "integer", "minimum": 3},
+        "support": {"type": "integer", "minimum": 9},
+        "path": {
+          "type": "array", "minItems": 2, "maxItems": 10,
+          "items": {
+            "type": "array", "minItems": 2, "maxItems": 2,
+            "items": [{"type": "integer", "minimum": 0}, {"$ref": "#/definitions/xy"}]
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "$ref": "response.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "command": {
+          "const": "scan"
+        }
+      },
+      "if": {
+        "properties": {
+          "ok": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "anyOf": [
+              {
+                "type": "object",
+                "required": [
+                  "source",
+                  "frame_count",
+                  "duration_s",
+                  "path"
+                ],
+                "properties": {
+                  "source": {
+                    "type": "string",
+                    "pattern": "^/"
+                  },
+                  "frame_count": {
+                    "type": "integer"
+                  },
+                  "duration_s": {
+                    "type": "number"
+                  },
+                  "regions": {
+                    "type": "array", "maxItems": 24,
+                    "items": {"$ref": "#/definitions/region"}
+                  },
+                  "path": {
+                    "type": "string",
+                    "pattern": "^/"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "help"
+                ],
+                "properties": {
+                  "help": {
+                    "type": "string"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

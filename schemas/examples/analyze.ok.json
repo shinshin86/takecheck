@@ -1,0 +1,68 @@
+{
+  "command": "analyze",
+  "data": {
+    "analysis_hit": true,
+    "artifacts": {
+      "analysis": "/work/analysis.json",
+      "motion": "/work/motion.json",
+      "overview": "/work/overview.jpg",
+      "timeline": "/work/timeline.json"
+    },
+    "cache_hit": true,
+    "decoder": "hardware",
+    "duration_s": 1.999,
+    "frame_count": 48,
+    "model_revision": "8d43d974efc48399cb58957ad49c8b26bf5a109c",
+    "observed_frames": [
+      0,
+      6,
+      13,
+      15,
+      23,
+      24,
+      31,
+      47
+    ],
+    "sampling": "discrete",
+    "source": "/work/red-blue.mp4",
+    "summary": "背景色が赤から青に変化する。",
+    "timeline": [
+      {
+        "camera": "固定",
+        "end": "{\"frame_id\": \"Frame #47 at 1.958s\"}",
+        "frames": [
+          0,
+          47
+        ],
+        "framing": "画面全体が背景色で満たされている。",
+        "interval_s": [
+          0,
+          1.999
+        ],
+        "lighting": "均一",
+        "movement": "背景色が赤から青へ変化。",
+        "observed_frames": [
+          0,
+          6,
+          13,
+          15,
+          23,
+          24,
+          31,
+          47
+        ],
+        "precision": "sampled",
+        "start": "{\"frame_id\": \"Frame #0 at 0.0s\"}",
+        "subject": "背景色",
+        "summary": "背景色が赤から青に変化する。",
+        "time_uncertainty_s": 0.666,
+        "uncertain": "なし"
+      }
+    ],
+    "uncovered_intervals_s": []
+  },
+  "error": null,
+  "ok": true,
+  "schema_version": 1,
+  "warnings": []
+}

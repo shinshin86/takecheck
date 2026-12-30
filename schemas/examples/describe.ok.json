@@ -1,0 +1,33 @@
+{
+  "command": "describe",
+  "data": {
+    "cache_hit": false,
+    "decoder": "hardware",
+    "frame_count": 150,
+    "frames": [
+      {
+        "duration": 40,
+        "duration_timescale": 1000,
+        "frame": 25,
+        "path": "/work/f000025.jpg",
+        "pts": 1000,
+        "time_s": 1,
+        "timescale": 1000
+      }
+    ],
+    "interval_s": [
+      1,
+      1.04
+    ],
+    "model_revision": "8d43d974efc48399cb58957ad49c8b26bf5a109c",
+    "observed_frames": [
+      25
+    ],
+    "source": "/work/turn.mp4",
+    "summary": "赤背景に白文字「025」と黒白ブロック、黄色四角が配置された静止画像。"
+  },
+  "error": null,
+  "ok": true,
+  "schema_version": 1,
+  "warnings": []
+}

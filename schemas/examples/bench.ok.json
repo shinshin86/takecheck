@@ -1,0 +1,142 @@
+{
+  "command": "bench",
+  "data": {
+    "cases": {
+      "analyze": {
+        "cli_peak_bytes": 83805072,
+        "count": 20,
+        "failure_rate": 0,
+        "max_ms": 6411.829,
+        "median_ms": 5731.350104,
+        "p95_ms": 6336.4935,
+        "successful": 20,
+        "worker_peak_bytes": 1048137448
+      },
+      "cold_analyze": {
+        "cli_peak_bytes": 73925544,
+        "count": 1,
+        "failure_rate": 0,
+        "max_ms": 6797.633,
+        "median_ms": 6797.633,
+        "p95_ms": 6797.633,
+        "successful": 1,
+        "worker_peak_bytes": 1024282296
+      },
+      "frame_cached": {
+        "cli_peak_bytes": 3064312,
+        "count": 20,
+        "failure_rate": 0,
+        "max_ms": 13.652209,
+        "median_ms": 5.074896,
+        "p95_ms": 9.37175,
+        "successful": 20,
+        "worker_peak_bytes": 0
+      },
+      "frame_uncached": {
+        "cli_peak_bytes": 36930352,
+        "count": 20,
+        "failure_rate": 0,
+        "max_ms": 91.221125,
+        "median_ms": 89.075042,
+        "p95_ms": 90.758084,
+        "successful": 20,
+        "worker_peak_bytes": 0
+      },
+      "info": {
+        "cli_peak_bytes": 5407392,
+        "count": 20,
+        "failure_rate": 0,
+        "max_ms": 19.997583,
+        "median_ms": 16.866188,
+        "p95_ms": 18.138333,
+        "successful": 20,
+        "worker_peak_bytes": 0
+      },
+      "overview": {
+        "cli_peak_bytes": 39682984,
+        "count": 20,
+        "failure_rate": 0,
+        "max_ms": 199.780042,
+        "median_ms": 190.056916,
+        "p95_ms": 195.842583,
+        "successful": 20,
+        "worker_peak_bytes": 0
+      },
+      "scan": {
+        "cli_peak_bytes": 19514208,
+        "count": 20,
+        "failure_rate": 0,
+        "max_ms": 239.385208,
+        "median_ms": 232.537916,
+        "p95_ms": 235.131292,
+        "successful": 20,
+        "worker_peak_bytes": 0
+      },
+      "verify": {
+        "cli_peak_bytes": 69436280,
+        "count": 20,
+        "failure_rate": 0,
+        "max_ms": 6414.107833,
+        "median_ms": 5680.507646,
+        "p95_ms": 6098.564583,
+        "successful": 20,
+        "worker_peak_bytes": 1048137448
+      },
+      "verify_cached": {
+        "cli_peak_bytes": 3785232,
+        "count": 20,
+        "failure_rate": 0,
+        "max_ms": 6.685166,
+        "median_ms": 6.283105,
+        "p95_ms": 6.620083,
+        "successful": 20,
+        "worker_peak_bytes": 0
+      }
+    },
+    "llama_commit": "7b923e60af99239b876f33c192b736623ab573cf",
+    "models": {
+      "files": [
+        {
+          "bytes": 3032091584,
+          "name": "Qwen3.5-4B-Q4_K_M.gguf",
+          "present": true,
+          "sha256": "217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14",
+          "verified": true
+        },
+        {
+          "bytes": 366894560,
+          "name": "mmproj-Qwen3.5-4B-Q8_0.gguf",
+          "present": true,
+          "sha256": "5a5ba634d46f9888599963bfc52194eadf099e1efdbee46d71957d911cf62654",
+          "verified": true
+        }
+      ],
+      "license": "Apache-2.0",
+      "repository": "ggml-org/Qwen3.5-4B-GGUF",
+      "revision": "8d43d974efc48399cb58957ad49c8b26bf5a109c",
+      "verified": true
+    },
+    "path": "/work/bench.json",
+    "sha256": "708667cf8b1ba5fbc5f8df3cedda3ff18d75532539e830fce8b93045bd8f19bf",
+    "source": {
+      "audio": false,
+      "codec": "H.264",
+      "duration_s": 10,
+      "frame_count": null,
+      "hardware_supported": true,
+      "height": 1080,
+      "nominal_fps": 24,
+      "rotation": 0,
+      "source": "/work/reference.mp4",
+      "width": 1920
+    },
+    "system": {
+      "arch": "arm64",
+      "build_id": "0.1.0"
+    }
+  },
+  "error": null,
+  "ok": true,
+  "schema_version": 1,
+  "warnings": []
+}

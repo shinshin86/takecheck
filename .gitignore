@@ -1,0 +1,8 @@
+/build*/
+/fixtures/
+/.review/
+/.local/
+/_plan/
+/report/
+*.gguf
+.DS_Store

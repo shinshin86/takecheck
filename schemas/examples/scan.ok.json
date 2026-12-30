@@ -1,0 +1,15 @@
+{
+  "command": "scan",
+  "data": {
+    "decoder": "hardware",
+    "duration_s": 6,
+    "frame_count": 150,
+    "index_hit": true,
+    "path": "/work/motion.json",
+    "source": "/work/turn.mp4"
+  },
+  "error": null,
+  "ok": true,
+  "schema_version": 1,
+  "warnings": []
+}

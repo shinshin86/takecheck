@@ -1,0 +1,12 @@
+{
+  "command": "diff",
+  "data": null,
+  "error": {
+    "code": "arguments",
+    "message": "未知のオプションです",
+    "recovery": "takecheck --help を確認してください"
+  },
+  "ok": false,
+  "schema_version": 1,
+  "warnings": []
+}

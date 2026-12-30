@@ -1,0 +1,10 @@
+{
+  "command": "daemon",
+  "data": {
+    "running": false
+  },
+  "error": null,
+  "ok": true,
+  "schema_version": 1,
+  "warnings": []
+}

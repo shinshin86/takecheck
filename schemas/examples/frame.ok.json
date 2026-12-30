@@ -1,0 +1,22 @@
+{
+  "command": "frame",
+  "data": {
+    "cache_hit": true,
+    "decoder": "hardware",
+    "duration": 40,
+    "duration_s": 6,
+    "duration_timescale": 1000,
+    "frame": 123,
+    "frame_count": 150,
+    "index_hit": true,
+    "path": "/work/f000123.png",
+    "pts": 4920,
+    "source": "/work/turn.mp4",
+    "time_s": 4.92,
+    "timescale": 1000
+  },
+  "error": null,
+  "ok": true,
+  "schema_version": 1,
+  "warnings": []
+}

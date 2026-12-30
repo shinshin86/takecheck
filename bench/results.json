@@ -1,0 +1,4285 @@
+{
+  "build_id": "0.1.0",
+  "arch": "arm64",
+  "llama_commit": "7b923e60af99239b876f33c192b736623ab573cf",
+  "model_revision": "8d43d974efc48399cb58957ad49c8b26bf5a109c",
+  "source": {
+    "width": 1920,
+    "height": 1080,
+    "nominal_fps": 24.0,
+    "duration_s": 10.0,
+    "codec": "H.264",
+    "audio": false,
+    "rotation": 0,
+    "sha256": "708667cf8b1ba5fbc5f8df3cedda3ff18d75532539e830fce8b93045bd8f19bf"
+  },
+  "cases": {
+    "analyze": {
+      "count": 20,
+      "successful": 20,
+      "failure_rate": 0.0,
+      "median_ms": 4886.960313,
+      "p95_ms": 5292.962583,
+      "max_ms": 6000.132416,
+      "cli_peak_bytes": 83575672,
+      "worker_peak_bytes": 1068715800,
+      "samples": [
+        {
+          "ms": 4843.899166,
+          "peak_rss_bytes": 226508800,
+          "peak_footprint_bytes": 59556728,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 110.54075,
+            "index_ms": 226.633416,
+            "lookup_ms": 0.004292,
+            "overview_ms": 121.313375,
+            "total_ms": 4833.074583
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 122,
+                "generation_ms": 2057.4311669999997,
+                "images": 8,
+                "input_tokens": 1196,
+                "vision_and_prefill_ms": 2436.952625
+              },
+              "queue_ms": 0.053709,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1064193816,
+                "peak_footprint_bytes": 1067880216,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 4787.354167,
+          "peak_rss_bytes": 224313344,
+          "peak_footprint_bytes": 57443168,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 110.616375,
+            "index_ms": 219.095542,
+            "lookup_ms": 0.004625,
+            "overview_ms": 121.274625,
+            "total_ms": 4776.751417
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 122,
+                "generation_ms": 1999.9277080000002,
+                "images": 8,
+                "input_tokens": 1196,
+                "vision_and_prefill_ms": 2445.434709
+              },
+              "queue_ms": 0.051917,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1064914712,
+                "peak_footprint_bytes": 1068683032,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 4866.916459,
+          "peak_rss_bytes": 224591872,
+          "peak_footprint_bytes": 58950472,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 111.129875,
+            "index_ms": 219.742875,
+            "lookup_ms": 0.007291,
+            "overview_ms": 122.631083,
+            "total_ms": 4855.651084
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 122,
+                "generation_ms": 2051.6257499999997,
+                "images": 8,
+                "input_tokens": 1196,
+                "vision_and_prefill_ms": 2471.68625
+              },
+              "queue_ms": 0.059375,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1004064512,
+                "peak_footprint_bytes": 1068715800,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 4859.185625,
+          "peak_rss_bytes": 226246656,
+          "peak_footprint_bytes": 58704736,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 109.933209,
+            "index_ms": 231.924459,
+            "lookup_ms": 0.003292,
+            "overview_ms": 122.367584,
+            "total_ms": 4851.432375
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 122,
+                "generation_ms": 2026.338417,
+                "images": 8,
+                "input_tokens": 1196,
+                "vision_and_prefill_ms": 2481.56225
+              },
+              "queue_ms": 0.050917,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1019940632,
+                "peak_footprint_bytes": 1068715800,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 4893.837209,
+          "peak_rss_bytes": 81674240,
+          "peak_footprint_bytes": 59343712,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 110.028167,
+            "index_ms": 223.710959,
+            "lookup_ms": 0.007333,
+            "overview_ms": 121.272083,
+            "total_ms": 4886.019584
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 122,
+                "generation_ms": 2060.4011659999996,
+                "images": 8,
+                "input_tokens": 1196,
+                "vision_and_prefill_ms": 2490.476334
+              },
+              "queue_ms": 0.048583,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1021267736,
+                "peak_footprint_bytes": 1068715800,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 4873.18725,
+          "peak_rss_bytes": 168673280,
+          "peak_footprint_bytes": 60785504,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 110.971041,
+            "index_ms": 226.505333,
+            "lookup_ms": 0.008792,
+            "overview_ms": 121.142833,
+            "total_ms": 4865.016375
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 122,
+                "generation_ms": 2042.2153750000007,
+                "images": 8,
+                "input_tokens": 1196,
+                "vision_and_prefill_ms": 2484.005042
+              },
+              "queue_ms": 0.053209,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1021267736,
+                "peak_footprint_bytes": 1068715800,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 4892.682292,
+          "peak_rss_bytes": 119668736,
+          "peak_footprint_bytes": 68748128,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 111.313416,
+            "index_ms": 220.112542,
+            "lookup_ms": 0.007291,
+            "overview_ms": 121.763167,
+            "total_ms": 4884.708667
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 122,
+                "generation_ms": 2060.1105409999996,
+                "images": 8,
+                "input_tokens": 1196,
+                "vision_and_prefill_ms": 2491.651542
+              },
+              "queue_ms": 0.050458,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1022660376,
+                "peak_footprint_bytes": 1068715800,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 4854.651375,
+          "peak_rss_bytes": 79790080,
+          "peak_footprint_bytes": 57951072,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 110.30075,
+            "index_ms": 225.168584,
+            "lookup_ms": 0.005166,
+            "overview_ms": 121.242792,
+            "total_ms": 4847.275042
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 122,
+                "generation_ms": 2032.9426250000001,
+                "images": 8,
+                "input_tokens": 1196,
+                "vision_and_prefill_ms": 2477.370792
+              },
+              "queue_ms": 0.04975,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1022725912,
+                "peak_footprint_bytes": 1068715800,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 4883.185917,
+          "peak_rss_bytes": 123797504,
+          "peak_footprint_bytes": 59884384,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 110.275917,
+            "index_ms": 230.26075,
+            "lookup_ms": 0.003,
+            "overview_ms": 121.769334,
+            "total_ms": 4875.902334
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 122,
+                "generation_ms": 2053.8894999999998,
+                "images": 8,
+                "input_tokens": 1196,
+                "vision_and_prefill_ms": 2480.062875
+              },
+              "queue_ms": 0.048417,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1022742296,
+                "peak_footprint_bytes": 1068715800,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 4859.678459,
+          "peak_rss_bytes": 72073216,
+          "peak_footprint_bytes": 67076960,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 110.950292,
+            "index_ms": 224.912916,
+            "lookup_ms": 0.0045,
+            "overview_ms": 120.626375,
+            "total_ms": 4852.105333
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 122,
+                "generation_ms": 2030.2686250000002,
+                "images": 8,
+                "input_tokens": 1196,
+                "vision_and_prefill_ms": 2484.397917
+              },
+              "queue_ms": 0.051625,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1022742296,
+                "peak_footprint_bytes": 1068715800,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 4911.270375,
+          "peak_rss_bytes": 138264576,
+          "peak_footprint_bytes": 67502920,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 111.193166,
+            "index_ms": 228.4165,
+            "lookup_ms": 0.005125,
+            "overview_ms": 121.9735,
+            "total_ms": 4899.332458
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 122,
+                "generation_ms": 2058.6828749999995,
+                "images": 8,
+                "input_tokens": 1196,
+                "vision_and_prefill_ms": 2499.318416
+              },
+              "queue_ms": 0.090625,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1022742296,
+                "peak_footprint_bytes": 1068715800,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 4890.734709,
+          "peak_rss_bytes": 226754560,
+          "peak_footprint_bytes": 58884960,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 111.14225,
+            "index_ms": 226.105958,
+            "lookup_ms": 0.005541,
+            "overview_ms": 121.7495,
+            "total_ms": 4882.004417
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 122,
+                "generation_ms": 2053.1731670000004,
+                "images": 8,
+                "input_tokens": 1196,
+                "vision_and_prefill_ms": 2489.986708
+              },
+              "queue_ms": 0.052,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1022742296,
+                "peak_footprint_bytes": 1068715800,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 4906.683167,
+          "peak_rss_bytes": 179765248,
+          "peak_footprint_bytes": 68420448,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 114.278209,
+            "index_ms": 235.478041,
+            "lookup_ms": 0.004792,
+            "overview_ms": 125.9965,
+            "total_ms": 4898.169542
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 122,
+                "generation_ms": 2062.743416,
+                "images": 8,
+                "input_tokens": 1196,
+                "vision_and_prefill_ms": 2483.991542
+              },
+              "queue_ms": 0.104542,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1002475288,
+                "peak_footprint_bytes": 1068715800,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 4858.825083,
+          "peak_rss_bytes": 143294464,
+          "peak_footprint_bytes": 66814816,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 110.696375,
+            "index_ms": 226.679875,
+            "lookup_ms": 0.004917,
+            "overview_ms": 121.430375,
+            "total_ms": 4851.296167
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 122,
+                "generation_ms": 2051.1597909999996,
+                "images": 8,
+                "input_tokens": 1196,
+                "vision_and_prefill_ms": 2461.227875
+              },
+              "queue_ms": 0.050834,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1005096728,
+                "peak_footprint_bytes": 1068715800,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 4877.880333,
+          "peak_rss_bytes": 144916480,
+          "peak_footprint_bytes": 67552096,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 111.308875,
+            "index_ms": 219.609292,
+            "lookup_ms": 0.0045,
+            "overview_ms": 122.367625,
+            "total_ms": 4868.437875
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 122,
+                "generation_ms": 2058.488417,
+                "images": 8,
+                "input_tokens": 1196,
+                "vision_and_prefill_ms": 2477.456125
+              },
+              "queue_ms": 0.057375,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1005096728,
+                "peak_footprint_bytes": 1068715800,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 6000.132416,
+          "peak_rss_bytes": 97075200,
+          "peak_footprint_bytes": 83575672,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 154.707375,
+            "index_ms": 219.670667,
+            "lookup_ms": 0.004209,
+            "overview_ms": 250.951125,
+            "total_ms": 5990.432042
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 122,
+                "generation_ms": 2562.519417,
+                "images": 8,
+                "input_tokens": 1196,
+                "vision_and_prefill_ms": 3049.930541
+              },
+              "queue_ms": 0.056666,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 975195928,
+                "peak_footprint_bytes": 1068715800,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 5292.197042,
+          "peak_rss_bytes": 91357184,
+          "peak_footprint_bytes": 79479792,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 117.4085,
+            "index_ms": 247.423167,
+            "lookup_ms": 0.002584,
+            "overview_ms": 128.56725,
+            "total_ms": 5277.892459
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 122,
+                "generation_ms": 2184.8070420000004,
+                "images": 8,
+                "input_tokens": 1196,
+                "vision_and_prefill_ms": 2726.431041
+              },
+              "queue_ms": 0.079958,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1021153048,
+                "peak_footprint_bytes": 1068715800,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 5257.125,
+          "peak_rss_bytes": 73990144,
+          "peak_footprint_bytes": 59212616,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 113.329875,
+            "index_ms": 225.516084,
+            "lookup_ms": 0.00425,
+            "overview_ms": 124.30425,
+            "total_ms": 5249.732333
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 122,
+                "generation_ms": 2215.1537909999997,
+                "images": 8,
+                "input_tokens": 1196,
+                "vision_and_prefill_ms": 2693.895292
+              },
+              "queue_ms": 0.049541,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1022856984,
+                "peak_footprint_bytes": 1068715800,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 5292.962583,
+          "peak_rss_bytes": 71024640,
+          "peak_footprint_bytes": 57901920,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 116.396833,
+            "index_ms": 236.073708,
+            "lookup_ms": 0.004625,
+            "overview_ms": 128.806375,
+            "total_ms": 5282.974208
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 122,
+                "generation_ms": 2139.7862920000002,
+                "images": 8,
+                "input_tokens": 1196,
+                "vision_and_prefill_ms": 2789.006917
+              },
+              "queue_ms": 0.062041,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1024675608,
+                "peak_footprint_bytes": 1068715800,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 5249.636917,
+          "peak_rss_bytes": 82788352,
+          "peak_footprint_bytes": 72385400,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 114.821208,
+            "index_ms": 232.091584,
+            "lookup_ms": 0.005041,
+            "overview_ms": 127.448167,
+            "total_ms": 5241.510541
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 122,
+                "generation_ms": 2239.520792,
+                "images": 8,
+                "input_tokens": 1196,
+                "vision_and_prefill_ms": 2653.243833
+              },
+              "queue_ms": 0.052333,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1025150744,
+                "peak_footprint_bytes": 1068715800,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "cold_analyze": {
+      "count": 1,
+      "successful": 1,
+      "failure_rate": 0.0,
+      "median_ms": 5497.742916,
+      "p95_ms": 5497.742916,
+      "max_ms": 5497.742916,
+      "cli_peak_bytes": 74023872,
+      "worker_peak_bytes": 1049399040,
+      "samples": [
+        {
+          "ms": 5497.742916,
+          "peak_rss_bytes": 224690176,
+          "peak_footprint_bytes": 74023872,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 109.829833,
+            "index_ms": 220.9045,
+            "lookup_ms": 0.016458,
+            "overview_ms": 120.525334,
+            "total_ms": 5484.753458
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 122,
+                "generation_ms": 2049.7209579999994,
+                "images": 8,
+                "input_tokens": 1196,
+                "vision_and_prefill_ms": 2444.613584
+              },
+              "queue_ms": 0.060208,
+              "load_ms": 642.398416,
+              "resources": {
+                "footprint_bytes": 1048399616,
+                "peak_footprint_bytes": 1049399040,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "describe": {
+      "count": 20,
+      "successful": 20,
+      "failure_rate": 0.0,
+      "median_ms": 826.7800625,
+      "p95_ms": 834.939375,
+      "max_ms": 838.821042,
+      "cli_peak_bytes": 29049648,
+      "worker_peak_bytes": 1052905216,
+      "samples": [
+        {
+          "ms": 838.821042,
+          "peak_rss_bytes": 43008000,
+          "peak_footprint_bytes": 28656432,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 62.892458,
+            "index_ms": 23.846959,
+            "total_ms": 831.933458
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 19,
+                "generation_ms": 302.157292,
+                "images": 1,
+                "input_tokens": 213,
+                "vision_and_prefill_ms": 442.071375
+              },
+              "queue_ms": 0.035708,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1052577536,
+                "peak_footprint_bytes": 1052757760,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 833.271125,
+          "peak_rss_bytes": 43073536,
+          "peak_footprint_bytes": 28738352,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 58.892167,
+            "index_ms": 21.340958,
+            "total_ms": 825.856042
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 19,
+                "generation_ms": 299.654833,
+                "images": 1,
+                "input_tokens": 213,
+                "vision_and_prefill_ms": 445.128667
+              },
+              "queue_ms": 0.030958,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1052610304,
+                "peak_footprint_bytes": 1052806912,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 825.134208,
+          "peak_rss_bytes": 43122688,
+          "peak_footprint_bytes": 28771120,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 59.140209,
+            "index_ms": 20.855792,
+            "total_ms": 817.806667
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 19,
+                "generation_ms": 301.453792,
+                "images": 1,
+                "input_tokens": 213,
+                "vision_and_prefill_ms": 435.550666
+              },
+              "queue_ms": 0.030083,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1052626688,
+                "peak_footprint_bytes": 1052823296,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 834.44375,
+          "peak_rss_bytes": 43139072,
+          "peak_footprint_bytes": 28771120,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 58.966625,
+            "index_ms": 21.110583,
+            "total_ms": 826.76475
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 19,
+                "generation_ms": 300.70062499999995,
+                "images": 1,
+                "input_tokens": 213,
+                "vision_and_prefill_ms": 445.147959
+              },
+              "queue_ms": 0.033083,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1052626688,
+                "peak_footprint_bytes": 1052823296,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 823.726542,
+          "peak_rss_bytes": 43204608,
+          "peak_footprint_bytes": 28869424,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 59.194917,
+            "index_ms": 20.915875,
+            "total_ms": 816.108916
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 19,
+                "generation_ms": 295.71737500000006,
+                "images": 1,
+                "input_tokens": 213,
+                "vision_and_prefill_ms": 439.417917
+              },
+              "queue_ms": 0.033083,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1052626688,
+                "peak_footprint_bytes": 1052823296,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 824.720083,
+          "peak_rss_bytes": 43204608,
+          "peak_footprint_bytes": 28853040,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 59.242208,
+            "index_ms": 21.347459,
+            "total_ms": 817.222875
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 19,
+                "generation_ms": 301.07824999999997,
+                "images": 1,
+                "input_tokens": 213,
+                "vision_and_prefill_ms": 434.721959
+              },
+              "queue_ms": 0.030542,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1052626688,
+                "peak_footprint_bytes": 1052823296,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 833.837291,
+          "peak_rss_bytes": 43253760,
+          "peak_footprint_bytes": 28918576,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 61.358042,
+            "index_ms": 21.022792,
+            "total_ms": 826.266583
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 19,
+                "generation_ms": 301.41112499999997,
+                "images": 1,
+                "input_tokens": 213,
+                "vision_and_prefill_ms": 441.663
+              },
+              "queue_ms": 0.039417,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1052643072,
+                "peak_footprint_bytes": 1052839680,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 822.482083,
+          "peak_rss_bytes": 43286528,
+          "peak_footprint_bytes": 28951344,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 58.690875,
+            "index_ms": 20.89725,
+            "total_ms": 814.936875
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 19,
+                "generation_ms": 297.47887499999996,
+                "images": 1,
+                "input_tokens": 213,
+                "vision_and_prefill_ms": 437.078417
+              },
+              "queue_ms": 0.029416,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1052643072,
+                "peak_footprint_bytes": 1052839680,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 825.386083,
+          "peak_rss_bytes": 43171840,
+          "peak_footprint_bytes": 28803864,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 58.887667,
+            "index_ms": 21.221666,
+            "total_ms": 818.436167
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 19,
+                "generation_ms": 301.023208,
+                "images": 1,
+                "input_tokens": 213,
+                "vision_and_prefill_ms": 436.493667
+              },
+              "queue_ms": 0.030833,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1052659456,
+                "peak_footprint_bytes": 1052856064,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 820.064959,
+          "peak_rss_bytes": 43253760,
+          "peak_footprint_bytes": 28918576,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 58.148125,
+            "index_ms": 20.87,
+            "total_ms": 813.072667
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 19,
+                "generation_ms": 293.75016700000003,
+                "images": 1,
+                "input_tokens": 213,
+                "vision_and_prefill_ms": 439.399458
+              },
+              "queue_ms": 0.029083,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1052708608,
+                "peak_footprint_bytes": 1052872448,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 834.878666,
+          "peak_rss_bytes": 43384832,
+          "peak_footprint_bytes": 29049648,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 59.138791,
+            "index_ms": 21.412,
+            "total_ms": 824.835917
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 19,
+                "generation_ms": 302.069041,
+                "images": 1,
+                "input_tokens": 213,
+                "vision_and_prefill_ms": 441.398125
+              },
+              "queue_ms": 0.034709,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1052708608,
+                "peak_footprint_bytes": 1052872448,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 821.22725,
+          "peak_rss_bytes": 43188224,
+          "peak_footprint_bytes": 28853040,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 58.895458,
+            "index_ms": 21.31025,
+            "total_ms": 813.092625
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 19,
+                "generation_ms": 295.52850000000007,
+                "images": 1,
+                "input_tokens": 213,
+                "vision_and_prefill_ms": 436.452208
+              },
+              "queue_ms": 0.027917,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1052708608,
+                "peak_footprint_bytes": 1052905216,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 834.939375,
+          "peak_rss_bytes": 43286528,
+          "peak_footprint_bytes": 28934960,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 61.463375,
+            "index_ms": 23.265791,
+            "total_ms": 827.927083
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 19,
+                "generation_ms": 301.545625,
+                "images": 1,
+                "input_tokens": 213,
+                "vision_and_prefill_ms": 440.796208
+              },
+              "queue_ms": 0.033167,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1052708608,
+                "peak_footprint_bytes": 1052905216,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 828.558625,
+          "peak_rss_bytes": 43253760,
+          "peak_footprint_bytes": 28918576,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 58.5955,
+            "index_ms": 20.828333,
+            "total_ms": 821.133375
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 19,
+                "generation_ms": 297.880041,
+                "images": 1,
+                "input_tokens": 213,
+                "vision_and_prefill_ms": 443.073125
+              },
+              "queue_ms": 0.029958,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1052708608,
+                "peak_footprint_bytes": 1052905216,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 829.391042,
+          "peak_rss_bytes": 43237376,
+          "peak_footprint_bytes": 28853040,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 59.745416,
+            "index_ms": 22.643083,
+            "total_ms": 822.067875
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 19,
+                "generation_ms": 300.907833,
+                "images": 1,
+                "input_tokens": 213,
+                "vision_and_prefill_ms": 437.933584
+              },
+              "queue_ms": 0.032458,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1052708608,
+                "peak_footprint_bytes": 1052905216,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 824.695208,
+          "peak_rss_bytes": 42876928,
+          "peak_footprint_bytes": 28541744,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 58.243375,
+            "index_ms": 21.0025,
+            "total_ms": 817.257209
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 19,
+                "generation_ms": 300.28587500000003,
+                "images": 1,
+                "input_tokens": 213,
+                "vision_and_prefill_ms": 436.900209
+              },
+              "queue_ms": 0.034917,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1052708608,
+                "peak_footprint_bytes": 1052905216,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 825.971625,
+          "peak_rss_bytes": 43352064,
+          "peak_footprint_bytes": 29016880,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 58.395083,
+            "index_ms": 20.552375,
+            "total_ms": 819.160958
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 19,
+                "generation_ms": 301.611417,
+                "images": 1,
+                "input_tokens": 213,
+                "vision_and_prefill_ms": 437.789833
+              },
+              "queue_ms": 0.03175,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1052708608,
+                "peak_footprint_bytes": 1052905216,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 827.5885,
+          "peak_rss_bytes": 43188224,
+          "peak_footprint_bytes": 28853040,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 58.472791,
+            "index_ms": 20.818458,
+            "total_ms": 820.435792
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 19,
+                "generation_ms": 301.117584,
+                "images": 1,
+                "input_tokens": 213,
+                "vision_and_prefill_ms": 439.205541
+              },
+              "queue_ms": 0.031834,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1052708608,
+                "peak_footprint_bytes": 1052905216,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 828.3295,
+          "peak_rss_bytes": 43171840,
+          "peak_footprint_bytes": 28836656,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 58.001375,
+            "index_ms": 20.853166,
+            "total_ms": 821.172375
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 19,
+                "generation_ms": 300.26341700000006,
+                "images": 1,
+                "input_tokens": 213,
+                "vision_and_prefill_ms": 441.242417
+              },
+              "queue_ms": 0.033083,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1052708608,
+                "peak_footprint_bytes": 1052905216,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 821.487459,
+          "peak_rss_bytes": 43089920,
+          "peak_footprint_bytes": 28754736,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 58.416667,
+            "index_ms": 20.943,
+            "total_ms": 814.950125
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 19,
+                "generation_ms": 297.029792,
+                "images": 1,
+                "input_tokens": 213,
+                "vision_and_prefill_ms": 437.813875
+              },
+              "queue_ms": 0.033334,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1052708608,
+                "peak_footprint_bytes": 1052905216,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "describe_cached": {
+      "count": 20,
+      "successful": 20,
+      "failure_rate": 0.0,
+      "median_ms": 5.0146455,
+      "p95_ms": 5.393417,
+      "max_ms": 5.436292,
+      "cli_peak_bytes": 3129848,
+      "worker_peak_bytes": 0,
+      "samples": [
+        {
+          "ms": 5.436292,
+          "peak_rss_bytes": 10207232,
+          "peak_footprint_bytes": 3080696,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.049167,
+            "index_ms": 0.943084,
+            "total_ms": 1.177291
+          },
+          "decoder": "index_only",
+          "frame_count": 240,
+          "calls": []
+        },
+        {
+          "ms": 5.393417,
+          "peak_rss_bytes": 10207232,
+          "peak_footprint_bytes": 3080696,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.046708,
+            "index_ms": 0.861333,
+            "total_ms": 1.078459
+          },
+          "decoder": "index_only",
+          "frame_count": 240,
+          "calls": []
+        },
+        {
+          "ms": 5.094916,
+          "peak_rss_bytes": 10256384,
+          "peak_footprint_bytes": 3113440,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.047583,
+            "index_ms": 0.842417,
+            "total_ms": 1.056875
+          },
+          "decoder": "index_only",
+          "frame_count": 240,
+          "calls": []
+        },
+        {
+          "ms": 5.272125,
+          "peak_rss_bytes": 10158080,
+          "peak_footprint_bytes": 3015136,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.046375,
+            "index_ms": 0.863875,
+            "total_ms": 1.086292
+          },
+          "decoder": "index_only",
+          "frame_count": 240,
+          "calls": []
+        },
+        {
+          "ms": 5.164875,
+          "peak_rss_bytes": 10256384,
+          "peak_footprint_bytes": 3129848,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.05025,
+            "index_ms": 0.849083,
+            "total_ms": 1.091625
+          },
+          "decoder": "index_only",
+          "frame_count": 240,
+          "calls": []
+        },
+        {
+          "ms": 5.036167,
+          "peak_rss_bytes": 10190848,
+          "peak_footprint_bytes": 3047928,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.047916,
+            "index_ms": 0.821416,
+            "total_ms": 1.033541
+          },
+          "decoder": "index_only",
+          "frame_count": 240,
+          "calls": []
+        },
+        {
+          "ms": 4.995458,
+          "peak_rss_bytes": 10207232,
+          "peak_footprint_bytes": 3064312,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.045875,
+            "index_ms": 0.822708,
+            "total_ms": 1.033459
+          },
+          "decoder": "index_only",
+          "frame_count": 240,
+          "calls": []
+        },
+        {
+          "ms": 4.992292,
+          "peak_rss_bytes": 10223616,
+          "peak_footprint_bytes": 3080672,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.045416,
+            "index_ms": 0.814458,
+            "total_ms": 1.026375
+          },
+          "decoder": "index_only",
+          "frame_count": 240,
+          "calls": []
+        },
+        {
+          "ms": 5.039417,
+          "peak_rss_bytes": 10207232,
+          "peak_footprint_bytes": 3047904,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.046167,
+            "index_ms": 0.805541,
+            "total_ms": 1.020334
+          },
+          "decoder": "index_only",
+          "frame_count": 240,
+          "calls": []
+        },
+        {
+          "ms": 4.950334,
+          "peak_rss_bytes": 10207232,
+          "peak_footprint_bytes": 3080696,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.045708,
+            "index_ms": 0.815625,
+            "total_ms": 1.025667
+          },
+          "decoder": "index_only",
+          "frame_count": 240,
+          "calls": []
+        },
+        {
+          "ms": 5.033833,
+          "peak_rss_bytes": 10240000,
+          "peak_footprint_bytes": 3097080,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.049209,
+            "index_ms": 0.821541,
+            "total_ms": 1.035041
+          },
+          "decoder": "index_only",
+          "frame_count": 240,
+          "calls": []
+        },
+        {
+          "ms": 4.948375,
+          "peak_rss_bytes": 10207232,
+          "peak_footprint_bytes": 3047904,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.04525,
+            "index_ms": 0.81275,
+            "total_ms": 1.027291
+          },
+          "decoder": "index_only",
+          "frame_count": 240,
+          "calls": []
+        },
+        {
+          "ms": 5.054292,
+          "peak_rss_bytes": 10240000,
+          "peak_footprint_bytes": 3113464,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.049208,
+            "index_ms": 0.901875,
+            "total_ms": 1.139417
+          },
+          "decoder": "index_only",
+          "frame_count": 240,
+          "calls": []
+        },
+        {
+          "ms": 5.058125,
+          "peak_rss_bytes": 10240000,
+          "peak_footprint_bytes": 3097080,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.049375,
+            "index_ms": 0.840625,
+            "total_ms": 1.05275
+          },
+          "decoder": "index_only",
+          "frame_count": 240,
+          "calls": []
+        },
+        {
+          "ms": 4.965667,
+          "peak_rss_bytes": 10240000,
+          "peak_footprint_bytes": 3113464,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.0465,
+            "index_ms": 0.792958,
+            "total_ms": 1.004375
+          },
+          "decoder": "index_only",
+          "frame_count": 240,
+          "calls": []
+        },
+        {
+          "ms": 4.981584,
+          "peak_rss_bytes": 10240000,
+          "peak_footprint_bytes": 3097080,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.046292,
+            "index_ms": 0.824334,
+            "total_ms": 1.037875
+          },
+          "decoder": "index_only",
+          "frame_count": 240,
+          "calls": []
+        },
+        {
+          "ms": 4.961709,
+          "peak_rss_bytes": 10207232,
+          "peak_footprint_bytes": 3047904,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.045458,
+            "index_ms": 0.822125,
+            "total_ms": 1.035083
+          },
+          "decoder": "index_only",
+          "frame_count": 240,
+          "calls": []
+        },
+        {
+          "ms": 4.957875,
+          "peak_rss_bytes": 10223616,
+          "peak_footprint_bytes": 3080672,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.045333,
+            "index_ms": 0.806666,
+            "total_ms": 1.01425
+          },
+          "decoder": "index_only",
+          "frame_count": 240,
+          "calls": []
+        },
+        {
+          "ms": 4.984625,
+          "peak_rss_bytes": 10240000,
+          "peak_footprint_bytes": 3113464,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.045958,
+            "index_ms": 0.806416,
+            "total_ms": 1.017042
+          },
+          "decoder": "index_only",
+          "frame_count": 240,
+          "calls": []
+        },
+        {
+          "ms": 4.934,
+          "peak_rss_bytes": 10240000,
+          "peak_footprint_bytes": 3113464,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.045875,
+            "index_ms": 0.827625,
+            "total_ms": 1.041542
+          },
+          "decoder": "index_only",
+          "frame_count": 240,
+          "calls": []
+        }
+      ]
+    },
+    "frame_cached": {
+      "count": 20,
+      "successful": 20,
+      "failure_rate": 0.0,
+      "median_ms": 4.937792,
+      "p95_ms": 5.212833,
+      "max_ms": 6.594584,
+      "cli_peak_bytes": 3097080,
+      "worker_peak_bytes": 0,
+      "samples": [
+        {
+          "ms": 6.594584,
+          "peak_rss_bytes": 10108928,
+          "peak_footprint_bytes": 3080696,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.057125,
+            "index_ms": 1.154625
+          },
+          "decoder": "index_only",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 5.212833,
+          "peak_rss_bytes": 10010624,
+          "peak_footprint_bytes": 2949600,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.054458,
+            "index_ms": 0.898625
+          },
+          "decoder": "index_only",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 5.187917,
+          "peak_rss_bytes": 10108928,
+          "peak_footprint_bytes": 3064312,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.050291,
+            "index_ms": 0.921833
+          },
+          "decoder": "index_only",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 5.134417,
+          "peak_rss_bytes": 10092544,
+          "peak_footprint_bytes": 3047928,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.047375,
+            "index_ms": 0.857125
+          },
+          "decoder": "index_only",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 4.939084,
+          "peak_rss_bytes": 10043392,
+          "peak_footprint_bytes": 2998776,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.048083,
+            "index_ms": 0.849209
+          },
+          "decoder": "index_only",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 4.936208,
+          "peak_rss_bytes": 10108928,
+          "peak_footprint_bytes": 3064312,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.047125,
+            "index_ms": 0.83675
+          },
+          "decoder": "index_only",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 4.9365,
+          "peak_rss_bytes": 10092544,
+          "peak_footprint_bytes": 3015160,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.050625,
+            "index_ms": 0.836292
+          },
+          "decoder": "index_only",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 4.972375,
+          "peak_rss_bytes": 10059776,
+          "peak_footprint_bytes": 2998752,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.053125,
+            "index_ms": 0.873125
+          },
+          "decoder": "index_only",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 5.1305,
+          "peak_rss_bytes": 10125312,
+          "peak_footprint_bytes": 3080696,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.046042,
+            "index_ms": 0.855
+          },
+          "decoder": "index_only",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 4.906292,
+          "peak_rss_bytes": 10043392,
+          "peak_footprint_bytes": 3015160,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.046875,
+            "index_ms": 0.827458
+          },
+          "decoder": "index_only",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 4.831083,
+          "peak_rss_bytes": 10125312,
+          "peak_footprint_bytes": 3097080,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.048334,
+            "index_ms": 0.835917
+          },
+          "decoder": "index_only",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 4.893708,
+          "peak_rss_bytes": 10092544,
+          "peak_footprint_bytes": 2998752,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.046,
+            "index_ms": 0.832167
+          },
+          "decoder": "index_only",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 4.959291,
+          "peak_rss_bytes": 10108928,
+          "peak_footprint_bytes": 3047904,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.046458,
+            "index_ms": 0.843292
+          },
+          "decoder": "index_only",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 4.82025,
+          "peak_rss_bytes": 10125312,
+          "peak_footprint_bytes": 3080696,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.048334,
+            "index_ms": 0.825875
+          },
+          "decoder": "index_only",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 4.835125,
+          "peak_rss_bytes": 10108928,
+          "peak_footprint_bytes": 3080696,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.048375,
+            "index_ms": 0.854458
+          },
+          "decoder": "index_only",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 4.959459,
+          "peak_rss_bytes": 10092544,
+          "peak_footprint_bytes": 3064312,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.049917,
+            "index_ms": 0.873
+          },
+          "decoder": "index_only",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 5.037125,
+          "peak_rss_bytes": 10092544,
+          "peak_footprint_bytes": 2998752,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.045459,
+            "index_ms": 0.848458
+          },
+          "decoder": "index_only",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 4.788791,
+          "peak_rss_bytes": 10076160,
+          "peak_footprint_bytes": 3015160,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.048958,
+            "index_ms": 0.829625
+          },
+          "decoder": "index_only",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 4.9185,
+          "peak_rss_bytes": 10125312,
+          "peak_footprint_bytes": 3097080,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.047959,
+            "index_ms": 0.807834
+          },
+          "decoder": "index_only",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 4.852791,
+          "peak_rss_bytes": 10108928,
+          "peak_footprint_bytes": 3047904,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.051541,
+            "index_ms": 0.822583
+          },
+          "decoder": "index_only",
+          "frame_count": 240,
+          "duration_s": 10.0
+        }
+      ]
+    },
+    "frame_uncached": {
+      "count": 20,
+      "successful": 20,
+      "failure_rate": 0.0,
+      "median_ms": 91.1815,
+      "p95_ms": 97.657541,
+      "max_ms": 108.4705,
+      "cli_peak_bytes": 36815664,
+      "worker_peak_bytes": 0,
+      "samples": [
+        {
+          "ms": 91.8055,
+          "peak_rss_bytes": 50348032,
+          "peak_footprint_bytes": 36078384,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "convert_ms": 6.551709,
+            "decode_ms": 51.34245800000001,
+            "extract_ms": 83.287958,
+            "index_ms": 1.304708,
+            "output_ms": 10.873583
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 94.941208,
+          "peak_rss_bytes": 50315264,
+          "peak_footprint_bytes": 36045616,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "convert_ms": 7.009917,
+            "decode_ms": 52.963373999999995,
+            "extract_ms": 86.231167,
+            "index_ms": 1.514333,
+            "output_ms": 11.164459
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 97.657541,
+          "peak_rss_bytes": 50806784,
+          "peak_footprint_bytes": 36537136,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "convert_ms": 6.984125,
+            "decode_ms": 54.987542999999995,
+            "extract_ms": 88.575291,
+            "index_ms": 1.464333,
+            "output_ms": 10.955416
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 95.979417,
+          "peak_rss_bytes": 50774016,
+          "peak_footprint_bytes": 36504368,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "convert_ms": 6.735833,
+            "decode_ms": 54.169458000000006,
+            "extract_ms": 87.034375,
+            "index_ms": 1.402625,
+            "output_ms": 10.8035
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 97.510375,
+          "peak_rss_bytes": 50479104,
+          "peak_footprint_bytes": 36209456,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "convert_ms": 7.39,
+            "decode_ms": 55.20070799999999,
+            "extract_ms": 88.860625,
+            "index_ms": 1.3945,
+            "output_ms": 10.994584
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 94.261084,
+          "peak_rss_bytes": 51085312,
+          "peak_footprint_bytes": 36815664,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "convert_ms": 6.7105,
+            "decode_ms": 52.811749999999996,
+            "extract_ms": 85.929708,
+            "index_ms": 1.500458,
+            "output_ms": 10.9575
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 94.630083,
+          "peak_rss_bytes": 50282496,
+          "peak_footprint_bytes": 35930928,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "convert_ms": 6.668167,
+            "decode_ms": 53.52891600000001,
+            "extract_ms": 86.549,
+            "index_ms": 1.480875,
+            "output_ms": 11.089709
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 108.4705,
+          "peak_rss_bytes": 50593792,
+          "peak_footprint_bytes": 36324144,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "convert_ms": 6.4345,
+            "decode_ms": 64.01487499999999,
+            "extract_ms": 100.393833,
+            "index_ms": 1.483875,
+            "output_ms": 10.93
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 90.5575,
+          "peak_rss_bytes": 50151424,
+          "peak_footprint_bytes": 35881776,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "convert_ms": 6.782583,
+            "decode_ms": 50.93779099999999,
+            "extract_ms": 82.711125,
+            "index_ms": 1.52875,
+            "output_ms": 10.802542
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 89.497208,
+          "peak_rss_bytes": 51019776,
+          "peak_footprint_bytes": 36750128,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "convert_ms": 6.283167,
+            "decode_ms": 50.46950000000001,
+            "extract_ms": 81.822917,
+            "index_ms": 1.402833,
+            "output_ms": 10.907875
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 90.431292,
+          "peak_rss_bytes": 50757632,
+          "peak_footprint_bytes": 36487984,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "convert_ms": 6.853041,
+            "decode_ms": 50.474458999999996,
+            "extract_ms": 82.714625,
+            "index_ms": 1.359,
+            "output_ms": 10.962125
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 89.892166,
+          "peak_rss_bytes": 50167808,
+          "peak_footprint_bytes": 35881752,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "convert_ms": 6.744792,
+            "decode_ms": 50.16891700000001,
+            "extract_ms": 81.965417,
+            "index_ms": 1.504875,
+            "output_ms": 11.034916
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 89.671375,
+          "peak_rss_bytes": 50528256,
+          "peak_footprint_bytes": 36242200,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "convert_ms": 6.356916,
+            "decode_ms": 50.516334,
+            "extract_ms": 81.735791,
+            "index_ms": 1.65675,
+            "output_ms": 10.907292
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 88.776,
+          "peak_rss_bytes": 49348608,
+          "peak_footprint_bytes": 35062552,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "convert_ms": 6.471625,
+            "decode_ms": 49.89175,
+            "extract_ms": 81.119708,
+            "index_ms": 1.348333,
+            "output_ms": 10.84375
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 93.989666,
+          "peak_rss_bytes": 50757632,
+          "peak_footprint_bytes": 36487984,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "convert_ms": 6.663,
+            "decode_ms": 53.412375,
+            "extract_ms": 86.231291,
+            "index_ms": 1.382625,
+            "output_ms": 10.751208
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 92.753792,
+          "peak_rss_bytes": 50331648,
+          "peak_footprint_bytes": 36062000,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "convert_ms": 6.832,
+            "decode_ms": 52.08720799999999,
+            "extract_ms": 84.503667,
+            "index_ms": 1.69225,
+            "output_ms": 11.015542
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 89.419875,
+          "peak_rss_bytes": 50249728,
+          "peak_footprint_bytes": 35963672,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "convert_ms": 6.212542,
+            "decode_ms": 50.51641599999999,
+            "extract_ms": 81.684333,
+            "index_ms": 1.367583,
+            "output_ms": 10.970167
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 90.455625,
+          "peak_rss_bytes": 50085888,
+          "peak_footprint_bytes": 35816240,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "convert_ms": 6.317708,
+            "decode_ms": 51.243043,
+            "extract_ms": 82.688375,
+            "index_ms": 1.458958,
+            "output_ms": 10.632958
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 89.643125,
+          "peak_rss_bytes": 50216960,
+          "peak_footprint_bytes": 35930904,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "convert_ms": 6.628041,
+            "decode_ms": 50.66891699999999,
+            "extract_ms": 82.091666,
+            "index_ms": 1.397375,
+            "output_ms": 10.643667
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 89.439916,
+          "peak_rss_bytes": 50266112,
+          "peak_footprint_bytes": 35898136,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "convert_ms": 6.412,
+            "decode_ms": 49.99449899999999,
+            "extract_ms": 81.355583,
+            "index_ms": 1.552292,
+            "output_ms": 10.858042
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        }
+      ]
+    },
+    "info": {
+      "count": 20,
+      "successful": 20,
+      "failure_rate": 0.0,
+      "median_ms": 17.8697495,
+      "p95_ms": 18.585541,
+      "max_ms": 19.972833,
+      "cli_peak_bytes": 5456544,
+      "worker_peak_bytes": 0,
+      "samples": [
+        {
+          "ms": 18.585541,
+          "peak_rss_bytes": 17154048,
+          "peak_footprint_bytes": 5390984,
+          "ok": true,
+          "frame_count": null,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 18.255625,
+          "peak_rss_bytes": 17186816,
+          "peak_footprint_bytes": 5423752,
+          "ok": true,
+          "frame_count": null,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 18.011334,
+          "peak_rss_bytes": 17186816,
+          "peak_footprint_bytes": 5423776,
+          "ok": true,
+          "frame_count": null,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 18.032208,
+          "peak_rss_bytes": 17203200,
+          "peak_footprint_bytes": 5456544,
+          "ok": true,
+          "frame_count": null,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 17.878208,
+          "peak_rss_bytes": 17203200,
+          "peak_footprint_bytes": 5440136,
+          "ok": true,
+          "frame_count": null,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 17.999333,
+          "peak_rss_bytes": 17203200,
+          "peak_footprint_bytes": 5456544,
+          "ok": true,
+          "frame_count": null,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 17.861291,
+          "peak_rss_bytes": 17088512,
+          "peak_footprint_bytes": 5341856,
+          "ok": true,
+          "frame_count": null,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 17.614291,
+          "peak_rss_bytes": 17154048,
+          "peak_footprint_bytes": 5407392,
+          "ok": true,
+          "frame_count": null,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 17.66525,
+          "peak_rss_bytes": 17137664,
+          "peak_footprint_bytes": 5391008,
+          "ok": true,
+          "frame_count": null,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 17.98875,
+          "peak_rss_bytes": 17088512,
+          "peak_footprint_bytes": 5325448,
+          "ok": true,
+          "frame_count": null,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 17.81825,
+          "peak_rss_bytes": 17203200,
+          "peak_footprint_bytes": 5440160,
+          "ok": true,
+          "frame_count": null,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 17.507584,
+          "peak_rss_bytes": 17088512,
+          "peak_footprint_bytes": 5341856,
+          "ok": true,
+          "frame_count": null,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 17.278375,
+          "peak_rss_bytes": 17137664,
+          "peak_footprint_bytes": 5391008,
+          "ok": true,
+          "frame_count": null,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 17.055833,
+          "peak_rss_bytes": 17121280,
+          "peak_footprint_bytes": 5374624,
+          "ok": true,
+          "frame_count": null,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 17.768209,
+          "peak_rss_bytes": 17203200,
+          "peak_footprint_bytes": 5440136,
+          "ok": true,
+          "frame_count": null,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 18.08125,
+          "peak_rss_bytes": 17170432,
+          "peak_footprint_bytes": 5423776,
+          "ok": true,
+          "frame_count": null,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 18.143375,
+          "peak_rss_bytes": 17088512,
+          "peak_footprint_bytes": 5341856,
+          "ok": true,
+          "frame_count": null,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 17.633,
+          "peak_rss_bytes": 17154048,
+          "peak_footprint_bytes": 5390984,
+          "ok": true,
+          "frame_count": null,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 17.45725,
+          "peak_rss_bytes": 17104896,
+          "peak_footprint_bytes": 5341832,
+          "ok": true,
+          "frame_count": null,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 19.972833,
+          "peak_rss_bytes": 17154048,
+          "peak_footprint_bytes": 5407392,
+          "ok": true,
+          "frame_count": null,
+          "duration_s": 10.0
+        }
+      ]
+    },
+    "overview": {
+      "count": 20,
+      "successful": 20,
+      "failure_rate": 0.0,
+      "median_ms": 183.823875,
+      "p95_ms": 186.379458,
+      "max_ms": 187.195459,
+      "cli_peak_bytes": 38962088,
+      "worker_peak_bytes": 0,
+      "samples": [
+        {
+          "ms": 183.30325,
+          "peak_rss_bytes": 149798912,
+          "peak_footprint_bytes": 38749072,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "convert_ms": 66.64370699999999,
+            "decode_ms": 139.78716599999998,
+            "index_ms": 20.925083,
+            "output_ms": 0.0017079999999999999,
+            "overview_ms": 155.531917
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 183.081792,
+          "peak_rss_bytes": 149684224,
+          "peak_footprint_bytes": 38699920,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "convert_ms": 66.754373,
+            "decode_ms": 139.62995899999999,
+            "index_ms": 20.808417,
+            "output_ms": 0.002502,
+            "overview_ms": 155.219625
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 183.547417,
+          "peak_rss_bytes": 149733376,
+          "peak_footprint_bytes": 38699944,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "convert_ms": 67.174456,
+            "decode_ms": 139.673082,
+            "index_ms": 21.257542,
+            "output_ms": 0.003169000000000001,
+            "overview_ms": 155.345709
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 183.908625,
+          "peak_rss_bytes": 149651456,
+          "peak_footprint_bytes": 38667152,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "convert_ms": 66.658581,
+            "decode_ms": 140.327332,
+            "index_ms": 20.984166,
+            "output_ms": 0.002542,
+            "overview_ms": 156.008959
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 183.621917,
+          "peak_rss_bytes": 149700608,
+          "peak_footprint_bytes": 38716304,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "convert_ms": 66.37004199999998,
+            "decode_ms": 139.977583,
+            "index_ms": 21.107167,
+            "output_ms": 0.001791,
+            "overview_ms": 155.601583
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 183.258083,
+          "peak_rss_bytes": 149864448,
+          "peak_footprint_bytes": 38962088,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "convert_ms": 67.25283099999999,
+            "decode_ms": 139.549792,
+            "index_ms": 20.875709,
+            "output_ms": 0.00221,
+            "overview_ms": 155.163458
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 187.195459,
+          "peak_rss_bytes": 149848064,
+          "peak_footprint_bytes": 38912912,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "convert_ms": 68.744916,
+            "decode_ms": 143.245291,
+            "index_ms": 20.717709,
+            "output_ms": 0.004458,
+            "overview_ms": 159.30875
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 183.799708,
+          "peak_rss_bytes": 149716992,
+          "peak_footprint_bytes": 38650768,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "convert_ms": 66.630834,
+            "decode_ms": 139.882419,
+            "index_ms": 21.200042,
+            "output_ms": 0.007541000000000001,
+            "overview_ms": 155.383834
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 183.848042,
+          "peak_rss_bytes": 149684224,
+          "peak_footprint_bytes": 38634384,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "convert_ms": 66.940002,
+            "decode_ms": 139.733376,
+            "index_ms": 21.035833,
+            "output_ms": 0.0024170000000000003,
+            "overview_ms": 155.52775
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 183.380208,
+          "peak_rss_bytes": 149684224,
+          "peak_footprint_bytes": 38699920,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "convert_ms": 66.41370899999998,
+            "decode_ms": 140.612125,
+            "index_ms": 20.456083,
+            "output_ms": 0.002499,
+            "overview_ms": 156.074666
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 184.301208,
+          "peak_rss_bytes": 149520384,
+          "peak_footprint_bytes": 38568848,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "convert_ms": 68.091666,
+            "decode_ms": 140.431208,
+            "index_ms": 20.7865,
+            "output_ms": 0.002581,
+            "overview_ms": 156.478625
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 183.311125,
+          "peak_rss_bytes": 149684224,
+          "peak_footprint_bytes": 38634384,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "convert_ms": 66.142542,
+            "decode_ms": 139.979751,
+            "index_ms": 20.836333,
+            "output_ms": 0.002624,
+            "overview_ms": 155.538166
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 183.496542,
+          "peak_rss_bytes": 149798912,
+          "peak_footprint_bytes": 38699920,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "convert_ms": 66.17654499999999,
+            "decode_ms": 139.70012200000002,
+            "index_ms": 20.879958,
+            "output_ms": 0.0029149999999999996,
+            "overview_ms": 155.354334
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 182.439166,
+          "peak_rss_bytes": 149585920,
+          "peak_footprint_bytes": 38585232,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "convert_ms": 66.38928899999999,
+            "decode_ms": 139.50628799999998,
+            "index_ms": 20.504958,
+            "output_ms": 0.002583,
+            "overview_ms": 154.948875
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 183.896625,
+          "peak_rss_bytes": 149733376,
+          "peak_footprint_bytes": 38749072,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "convert_ms": 67.39945800000001,
+            "decode_ms": 139.67841800000002,
+            "index_ms": 20.662541,
+            "output_ms": 0.003125,
+            "overview_ms": 156.115584
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 186.339167,
+          "peak_rss_bytes": 149700608,
+          "peak_footprint_bytes": 38683512,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "convert_ms": 68.001165,
+            "decode_ms": 142.158918,
+            "index_ms": 21.257416,
+            "output_ms": 0.0038329999999999996,
+            "overview_ms": 157.857208
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 184.692917,
+          "peak_rss_bytes": 149602304,
+          "peak_footprint_bytes": 38618000,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "convert_ms": 66.800083,
+            "decode_ms": 140.557458,
+            "index_ms": 21.567083,
+            "output_ms": 0.0027080000000000003,
+            "overview_ms": 156.044625
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 184.266666,
+          "peak_rss_bytes": 149651456,
+          "peak_footprint_bytes": 38618000,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "convert_ms": 66.806748,
+            "decode_ms": 139.923001,
+            "index_ms": 21.246667,
+            "output_ms": 0.002833,
+            "overview_ms": 155.707875
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 186.379458,
+          "peak_rss_bytes": 149929984,
+          "peak_footprint_bytes": 38945704,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "convert_ms": 69.491542,
+            "decode_ms": 141.996251,
+            "index_ms": 21.19425,
+            "output_ms": 0.004626,
+            "overview_ms": 158.163875
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 184.714083,
+          "peak_rss_bytes": 149749760,
+          "peak_footprint_bytes": 38732688,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "convert_ms": 67.252376,
+            "decode_ms": 140.47145799999998,
+            "index_ms": 21.154583,
+            "output_ms": 0.002083,
+            "overview_ms": 156.192791
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        }
+      ]
+    },
+    "scan": {
+      "count": 20,
+      "successful": 20,
+      "failure_rate": 0.0,
+      "median_ms": 227.2181875,
+      "p95_ms": 230.1045,
+      "max_ms": 235.729166,
+      "cli_peak_bytes": 19727200,
+      "worker_peak_bytes": 0,
+      "samples": [
+        {
+          "ms": 227.084,
+          "peak_rss_bytes": 50839552,
+          "peak_footprint_bytes": 19317600,
+          "ok": true,
+          "timings": {
+            "index_ms": 220.73675
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 230.1045,
+          "peak_rss_bytes": 50806784,
+          "peak_footprint_bytes": 19252040,
+          "ok": true,
+          "timings": {
+            "index_ms": 223.49875
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 226.845292,
+          "peak_rss_bytes": 50872320,
+          "peak_footprint_bytes": 19333960,
+          "ok": true,
+          "timings": {
+            "index_ms": 220.30475
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 235.729166,
+          "peak_rss_bytes": 51216384,
+          "peak_footprint_bytes": 19727200,
+          "ok": true,
+          "timings": {
+            "index_ms": 229.201875
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 221.626833,
+          "peak_rss_bytes": 50593792,
+          "peak_footprint_bytes": 19022688,
+          "ok": true,
+          "timings": {
+            "index_ms": 215.193333
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 227.941709,
+          "peak_rss_bytes": 50806784,
+          "peak_footprint_bytes": 19268424,
+          "ok": true,
+          "timings": {
+            "index_ms": 221.558209
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 227.503709,
+          "peak_rss_bytes": 50724864,
+          "peak_footprint_bytes": 19153712,
+          "ok": true,
+          "timings": {
+            "index_ms": 220.867084
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 226.966791,
+          "peak_rss_bytes": 50692096,
+          "peak_footprint_bytes": 19153760,
+          "ok": true,
+          "timings": {
+            "index_ms": 220.508334
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 226.032416,
+          "peak_rss_bytes": 50675712,
+          "peak_footprint_bytes": 19202912,
+          "ok": true,
+          "timings": {
+            "index_ms": 219.641083
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 224.6665,
+          "peak_rss_bytes": 50757632,
+          "peak_footprint_bytes": 19186528,
+          "ok": true,
+          "timings": {
+            "index_ms": 218.174083
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 225.9365,
+          "peak_rss_bytes": 50757632,
+          "peak_footprint_bytes": 19252040,
+          "ok": true,
+          "timings": {
+            "index_ms": 219.501917
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 227.852958,
+          "peak_rss_bytes": 50757632,
+          "peak_footprint_bytes": 19219272,
+          "ok": true,
+          "timings": {
+            "index_ms": 221.155583
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 227.0005,
+          "peak_rss_bytes": 50675712,
+          "peak_footprint_bytes": 19170144,
+          "ok": true,
+          "timings": {
+            "index_ms": 220.43775
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 229.481125,
+          "peak_rss_bytes": 50626560,
+          "peak_footprint_bytes": 19055432,
+          "ok": true,
+          "timings": {
+            "index_ms": 222.949625
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 228.731458,
+          "peak_rss_bytes": 50774016,
+          "peak_footprint_bytes": 19252040,
+          "ok": true,
+          "timings": {
+            "index_ms": 222.337167
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 227.4985,
+          "peak_rss_bytes": 50790400,
+          "peak_footprint_bytes": 19268448,
+          "ok": true,
+          "timings": {
+            "index_ms": 221.005542
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 226.931334,
+          "peak_rss_bytes": 50610176,
+          "peak_footprint_bytes": 19120992,
+          "ok": true,
+          "timings": {
+            "index_ms": 220.195375
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 227.392791,
+          "peak_rss_bytes": 50675712,
+          "peak_footprint_bytes": 19153736,
+          "ok": true,
+          "timings": {
+            "index_ms": 220.845625
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 227.352375,
+          "peak_rss_bytes": 50626560,
+          "peak_footprint_bytes": 19104608,
+          "ok": true,
+          "timings": {
+            "index_ms": 220.881
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        },
+        {
+          "ms": 226.670125,
+          "peak_rss_bytes": 50659328,
+          "peak_footprint_bytes": 19186504,
+          "ok": true,
+          "timings": {
+            "index_ms": 220.152333
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0
+        }
+      ]
+    },
+    "verify": {
+      "count": 20,
+      "successful": 20,
+      "failure_rate": 0.0,
+      "median_ms": 5263.1580005,
+      "p95_ms": 5378.517958,
+      "max_ms": 5394.281,
+      "cli_peak_bytes": 70828896,
+      "worker_peak_bytes": 1068715800,
+      "samples": [
+        {
+          "ms": 5394.281,
+          "peak_rss_bytes": 78479360,
+          "peak_footprint_bytes": 70828896,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 0.000375,
+            "index_ms": 237.70225,
+            "lookup_ms": 0.000166,
+            "overview_ms": 129.48575,
+            "total_ms": 5374.860375
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "verdict": "review",
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 122,
+                "generation_ms": 2330.590417,
+                "images": 8,
+                "input_tokens": 1196,
+                "vision_and_prefill_ms": 2692.470667
+              },
+              "queue_ms": 0.054416,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1040387864,
+                "peak_footprint_bytes": 1068715800,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 5378.517958,
+          "peak_rss_bytes": 77234176,
+          "peak_footprint_bytes": 64799608,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 0.000417,
+            "index_ms": 233.79,
+            "lookup_ms": 0.000208,
+            "overview_ms": 140.951959,
+            "total_ms": 5369.245166
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "verdict": "review",
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 122,
+                "generation_ms": 2252.8649579999997,
+                "images": 8,
+                "input_tokens": 1196,
+                "vision_and_prefill_ms": 2760.257
+              },
+              "queue_ms": 0.082208,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1040469784,
+                "peak_footprint_bytes": 1068715800,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 5281.652125,
+          "peak_rss_bytes": 79659008,
+          "peak_footprint_bytes": 58393440,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 0.000417,
+            "index_ms": 232.759042,
+            "lookup_ms": 0.000167,
+            "overview_ms": 124.034792,
+            "total_ms": 5274.005208
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "verdict": "review",
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 122,
+                "generation_ms": 2193.1150000000002,
+                "images": 8,
+                "input_tokens": 1196,
+                "vision_and_prefill_ms": 2729.062834
+              },
+              "queue_ms": 0.055541,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1041469208,
+                "peak_footprint_bytes": 1068715800,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 5258.580084,
+          "peak_rss_bytes": 72351744,
+          "peak_footprint_bytes": 61916000,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 0.000458,
+            "index_ms": 231.279959,
+            "lookup_ms": 8.3e-05,
+            "overview_ms": 129.2595,
+            "total_ms": 5248.603625
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "verdict": "review",
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 122,
+                "generation_ms": 2187.502083,
+                "images": 8,
+                "input_tokens": 1196,
+                "vision_and_prefill_ms": 2713.355
+              },
+              "queue_ms": 0.050084,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1042796312,
+                "peak_footprint_bytes": 1068715800,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 5271.484667,
+          "peak_rss_bytes": 80166912,
+          "peak_footprint_bytes": 64045920,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 0.000542,
+            "index_ms": 238.643917,
+            "lookup_ms": 0.000167,
+            "overview_ms": 127.121667,
+            "total_ms": 5262.637542
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "verdict": "review",
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 122,
+                "generation_ms": 2190.50875,
+                "images": 8,
+                "input_tokens": 1196,
+                "vision_and_prefill_ms": 2717.500833
+              },
+              "queue_ms": 0.051042,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1042796312,
+                "peak_footprint_bytes": 1068715800,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 5250.853708,
+          "peak_rss_bytes": 65978368,
+          "peak_footprint_bytes": 49644384,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 0.000958,
+            "index_ms": 232.272333,
+            "lookup_ms": 0.000167,
+            "overview_ms": 127.027917,
+            "total_ms": 5242.981375
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "verdict": "review",
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 122,
+                "generation_ms": 2193.542708,
+                "images": 8,
+                "input_tokens": 1196,
+                "vision_and_prefill_ms": 2695.513334
+              },
+              "queue_ms": 0.052917,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1042796312,
+                "peak_footprint_bytes": 1068715800,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 5269.23425,
+          "peak_rss_bytes": 73695232,
+          "peak_footprint_bytes": 59327352,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 0.000417,
+            "index_ms": 234.806375,
+            "lookup_ms": 8.3e-05,
+            "overview_ms": 130.453292,
+            "total_ms": 5258.897583
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "verdict": "review",
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 122,
+                "generation_ms": 2183.440875,
+                "images": 8,
+                "input_tokens": 1196,
+                "vision_and_prefill_ms": 2723.638792
+              },
+              "queue_ms": 0.04925,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1042796312,
+                "peak_footprint_bytes": 1068715800,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 5251.227916,
+          "peak_rss_bytes": 88784896,
+          "peak_footprint_bytes": 59982688,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 0.000417,
+            "index_ms": 229.69725,
+            "lookup_ms": 0.000166,
+            "overview_ms": 126.684417,
+            "total_ms": 5243.146458
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "verdict": "review",
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 122,
+                "generation_ms": 2190.3152910000003,
+                "images": 8,
+                "input_tokens": 1196,
+                "vision_and_prefill_ms": 2705.969125
+              },
+              "queue_ms": 0.050917,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1042812696,
+                "peak_footprint_bytes": 1068715800,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 5241.860875,
+          "peak_rss_bytes": 79200256,
+          "peak_footprint_bytes": 66405264,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 0.000958,
+            "index_ms": 234.112666,
+            "lookup_ms": 0.000167,
+            "overview_ms": 129.897625,
+            "total_ms": 5232.465625
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "verdict": "review",
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 122,
+                "generation_ms": 2179.639708,
+                "images": 8,
+                "input_tokens": 1196,
+                "vision_and_prefill_ms": 2702.934833
+              },
+              "queue_ms": 0.055792,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1042878232,
+                "peak_footprint_bytes": 1068715800,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 5251.421917,
+          "peak_rss_bytes": 73318400,
+          "peak_footprint_bytes": 59442016,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 0.000708,
+            "index_ms": 229.618208,
+            "lookup_ms": 4.1e-05,
+            "overview_ms": 124.631708,
+            "total_ms": 5243.787083
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "verdict": "review",
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 122,
+                "generation_ms": 2187.2915000000003,
+                "images": 8,
+                "input_tokens": 1196,
+                "vision_and_prefill_ms": 2704.709
+              },
+              "queue_ms": 0.098541,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1042894616,
+                "peak_footprint_bytes": 1068715800,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 5244.679584,
+          "peak_rss_bytes": 94814208,
+          "peak_footprint_bytes": 62620536,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 0.000417,
+            "index_ms": 229.830375,
+            "lookup_ms": 8.3e-05,
+            "overview_ms": 127.1175,
+            "total_ms": 5233.980292
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "verdict": "review",
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 122,
+                "generation_ms": 2182.166208,
+                "images": 8,
+                "input_tokens": 1196,
+                "vision_and_prefill_ms": 2703.790958
+              },
+              "queue_ms": 0.096125,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1042943768,
+                "peak_footprint_bytes": 1068715800,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 5256.9535,
+          "peak_rss_bytes": 72318976,
+          "peak_footprint_bytes": 59097952,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 0.000583,
+            "index_ms": 224.731417,
+            "lookup_ms": 0.000167,
+            "overview_ms": 125.922417,
+            "total_ms": 5247.956959
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "verdict": "review",
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 122,
+                "generation_ms": 2201.5662919999995,
+                "images": 8,
+                "input_tokens": 1196,
+                "vision_and_prefill_ms": 2706.344833
+              },
+              "queue_ms": 0.054292,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1042943768,
+                "peak_footprint_bytes": 1068715800,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 5272.462875,
+          "peak_rss_bytes": 102957056,
+          "peak_footprint_bytes": 59212640,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 0.000666,
+            "index_ms": 234.934625,
+            "lookup_ms": 0.000167,
+            "overview_ms": 128.847042,
+            "total_ms": 5259.699542
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "verdict": "review",
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 122,
+                "generation_ms": 2182.3502500000004,
+                "images": 8,
+                "input_tokens": 1196,
+                "vision_and_prefill_ms": 2721.658125
+              },
+              "queue_ms": 0.047208,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1044270872,
+                "peak_footprint_bytes": 1068715800,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 5254.098042,
+          "peak_rss_bytes": 76480512,
+          "peak_footprint_bytes": 58590048,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 0.000416,
+            "index_ms": 231.7755,
+            "lookup_ms": 0.000167,
+            "overview_ms": 125.457084,
+            "total_ms": 5246.415916
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "verdict": "review",
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 122,
+                "generation_ms": 2188.828958,
+                "images": 8,
+                "input_tokens": 1196,
+                "vision_and_prefill_ms": 2707.488792
+              },
+              "queue_ms": 0.070625,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1044270872,
+                "peak_footprint_bytes": 1068715800,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 5267.735917,
+          "peak_rss_bytes": 71811072,
+          "peak_footprint_bytes": 54526912,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 0.000334,
+            "index_ms": 236.987916,
+            "lookup_ms": 0.000208,
+            "overview_ms": 129.630333,
+            "total_ms": 5258.164167
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "verdict": "review",
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 122,
+                "generation_ms": 2184.014834,
+                "images": 8,
+                "input_tokens": 1196,
+                "vision_and_prefill_ms": 2720.063458
+              },
+              "queue_ms": 0.065209,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1044287256,
+                "peak_footprint_bytes": 1068715800,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 5279.0155,
+          "peak_rss_bytes": 79822848,
+          "peak_footprint_bytes": 64996192,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 0.000333,
+            "index_ms": 238.506709,
+            "lookup_ms": 8.3e-05,
+            "overview_ms": 127.487125,
+            "total_ms": 5271.661125
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "verdict": "review",
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 122,
+                "generation_ms": 2196.4059170000005,
+                "images": 8,
+                "input_tokens": 1196,
+                "vision_and_prefill_ms": 2718.610542
+              },
+              "queue_ms": 0.056875,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1044287256,
+                "peak_footprint_bytes": 1068715800,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 5271.806083,
+          "peak_rss_bytes": 85803008,
+          "peak_footprint_bytes": 65110904,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 0.000417,
+            "index_ms": 236.784416,
+            "lookup_ms": 0.000209,
+            "overview_ms": 126.884375,
+            "total_ms": 5262.359167
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "verdict": "review",
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 122,
+                "generation_ms": 2189.1679589999994,
+                "images": 8,
+                "input_tokens": 1196,
+                "vision_and_prefill_ms": 2717.068
+              },
+              "queue_ms": 0.086583,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1044270872,
+                "peak_footprint_bytes": 1068715800,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 5310.222833,
+          "peak_rss_bytes": 74629120,
+          "peak_footprint_bytes": 50135904,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 0.000584,
+            "index_ms": 236.854792,
+            "lookup_ms": 0.000166,
+            "overview_ms": 127.873958,
+            "total_ms": 5302.369875
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "verdict": "review",
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 122,
+                "generation_ms": 2210.1033340000004,
+                "images": 8,
+                "input_tokens": 1196,
+                "vision_and_prefill_ms": 2725.3345
+              },
+              "queue_ms": 0.054166,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1044270872,
+                "peak_footprint_bytes": 1068715800,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 5136.992083,
+          "peak_rss_bytes": 76627968,
+          "peak_footprint_bytes": 60064632,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 0.000417,
+            "index_ms": 225.77125,
+            "lookup_ms": 0.000209,
+            "overview_ms": 125.092667,
+            "total_ms": 5126.660541
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "verdict": "review",
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 122,
+                "generation_ms": 2157.6112079999994,
+                "images": 8,
+                "input_tokens": 1196,
+                "vision_and_prefill_ms": 2628.411167
+              },
+              "queue_ms": 0.05,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1019367192,
+                "peak_footprint_bytes": 1068715800,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        },
+        {
+          "ms": 5184.618416,
+          "peak_rss_bytes": 76906496,
+          "peak_footprint_bytes": 65520504,
+          "ok": true,
+          "cache_hit": false,
+          "timings": {
+            "extract_ms": 0.000458,
+            "index_ms": 228.118167,
+            "lookup_ms": 0.000166,
+            "overview_ms": 127.693125,
+            "total_ms": 5176.491
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "verdict": "review",
+          "calls": [
+            {
+              "inference": {
+                "generated_tokens": 122,
+                "generation_ms": 2163.187708,
+                "images": 8,
+                "input_tokens": 1196,
+                "vision_and_prefill_ms": 2669.427042
+              },
+              "queue_ms": 0.054709,
+              "load_ms": 0.0,
+              "resources": {
+                "footprint_bytes": 1022234392,
+                "peak_footprint_bytes": 1068715800,
+                "metal_allocated_bytes": 4269686784
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "verify_cached": {
+      "count": 20,
+      "successful": 20,
+      "failure_rate": 0.0,
+      "median_ms": 8.214416499999999,
+      "p95_ms": 8.610959,
+      "max_ms": 9.631584,
+      "cli_peak_bytes": 3949072,
+      "worker_peak_bytes": 0,
+      "samples": [
+        {
+          "ms": 8.460291,
+          "peak_rss_bytes": 10895360,
+          "peak_footprint_bytes": 3752464,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.000334,
+            "index_ms": 1.796584,
+            "lookup_ms": 0.041583,
+            "overview_ms": 0.094958,
+            "total_ms": 2.408125
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "verdict": "review",
+          "calls": []
+        },
+        {
+          "ms": 8.008125,
+          "peak_rss_bytes": 10928128,
+          "peak_footprint_bytes": 3768848,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.000291,
+            "index_ms": 1.740833,
+            "lookup_ms": 0.04225,
+            "overview_ms": 0.093,
+            "total_ms": 2.284125
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "verdict": "review",
+          "calls": []
+        },
+        {
+          "ms": 8.14275,
+          "peak_rss_bytes": 10911744,
+          "peak_footprint_bytes": 3752464,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.000208,
+            "index_ms": 1.994333,
+            "lookup_ms": 0.040541,
+            "overview_ms": 0.094333,
+            "total_ms": 2.684
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "verdict": "review",
+          "calls": []
+        },
+        {
+          "ms": 8.564166,
+          "peak_rss_bytes": 10928128,
+          "peak_footprint_bytes": 3768848,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.000416,
+            "index_ms": 2.06825,
+            "lookup_ms": 0.043,
+            "overview_ms": 0.097333,
+            "total_ms": 2.694083
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "verdict": "review",
+          "calls": []
+        },
+        {
+          "ms": 9.631584,
+          "peak_rss_bytes": 10911744,
+          "peak_footprint_bytes": 3736056,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.000292,
+            "index_ms": 2.724333,
+            "lookup_ms": 0.043209,
+            "overview_ms": 0.094458,
+            "total_ms": 3.31725
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "verdict": "review",
+          "calls": []
+        },
+        {
+          "ms": 8.429041,
+          "peak_rss_bytes": 10960896,
+          "peak_footprint_bytes": 3801616,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.00025,
+            "index_ms": 2.050208,
+            "lookup_ms": 0.040084,
+            "overview_ms": 0.090167,
+            "total_ms": 2.585791
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "verdict": "review",
+          "calls": []
+        },
+        {
+          "ms": 8.610959,
+          "peak_rss_bytes": 10895360,
+          "peak_footprint_bytes": 3703288,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.000583,
+            "index_ms": 2.051458,
+            "lookup_ms": 0.039583,
+            "overview_ms": 0.093167,
+            "total_ms": 2.798666
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "verdict": "review",
+          "calls": []
+        },
+        {
+          "ms": 7.957083,
+          "peak_rss_bytes": 10862592,
+          "peak_footprint_bytes": 3719696,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.000375,
+            "index_ms": 1.929458,
+            "lookup_ms": 0.039458,
+            "overview_ms": 0.091791,
+            "total_ms": 2.526667
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "verdict": "review",
+          "calls": []
+        },
+        {
+          "ms": 8.55675,
+          "peak_rss_bytes": 10960896,
+          "peak_footprint_bytes": 3801616,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.00025,
+            "index_ms": 1.84875,
+            "lookup_ms": 0.043667,
+            "overview_ms": 0.094208,
+            "total_ms": 2.572125
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "verdict": "review",
+          "calls": []
+        },
+        {
+          "ms": 8.441042,
+          "peak_rss_bytes": 10944512,
+          "peak_footprint_bytes": 3785232,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.000292,
+            "index_ms": 1.958917,
+            "lookup_ms": 0.039459,
+            "overview_ms": 0.091166,
+            "total_ms": 2.494208
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "verdict": "review",
+          "calls": []
+        },
+        {
+          "ms": 7.705125,
+          "peak_rss_bytes": 10944512,
+          "peak_footprint_bytes": 3768824,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.000292,
+            "index_ms": 1.680958,
+            "lookup_ms": 0.039792,
+            "overview_ms": 0.088958,
+            "total_ms": 2.22275
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "verdict": "review",
+          "calls": []
+        },
+        {
+          "ms": 8.017625,
+          "peak_rss_bytes": 10960896,
+          "peak_footprint_bytes": 3785208,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.000292,
+            "index_ms": 1.840334,
+            "lookup_ms": 0.041416,
+            "overview_ms": 0.09,
+            "total_ms": 2.510291
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "verdict": "review",
+          "calls": []
+        },
+        {
+          "ms": 8.383417,
+          "peak_rss_bytes": 10928128,
+          "peak_footprint_bytes": 3768824,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.000209,
+            "index_ms": 1.846125,
+            "lookup_ms": 0.040167,
+            "overview_ms": 0.0925,
+            "total_ms": 2.422417
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "verdict": "review",
+          "calls": []
+        },
+        {
+          "ms": 8.111,
+          "peak_rss_bytes": 10911744,
+          "peak_footprint_bytes": 3752440,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.000333,
+            "index_ms": 2.064208,
+            "lookup_ms": 0.041916,
+            "overview_ms": 0.0985,
+            "total_ms": 2.638292
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "verdict": "review",
+          "calls": []
+        },
+        {
+          "ms": 8.07375,
+          "peak_rss_bytes": 10878976,
+          "peak_footprint_bytes": 3719672,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.000458,
+            "index_ms": 1.881167,
+            "lookup_ms": 0.039833,
+            "overview_ms": 0.095916,
+            "total_ms": 2.446541
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "verdict": "review",
+          "calls": []
+        },
+        {
+          "ms": 8.323792,
+          "peak_rss_bytes": 11108352,
+          "peak_footprint_bytes": 3949072,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.000292,
+            "index_ms": 2.01275,
+            "lookup_ms": 0.044375,
+            "overview_ms": 0.093916,
+            "total_ms": 2.620875
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "verdict": "review",
+          "calls": []
+        },
+        {
+          "ms": 8.286083,
+          "peak_rss_bytes": 10928128,
+          "peak_footprint_bytes": 3768824,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.000333,
+            "index_ms": 1.890541,
+            "lookup_ms": 0.043041,
+            "overview_ms": 0.096167,
+            "total_ms": 2.506417
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "verdict": "review",
+          "calls": []
+        },
+        {
+          "ms": 7.962458,
+          "peak_rss_bytes": 10911744,
+          "peak_footprint_bytes": 3719672,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.0005,
+            "index_ms": 1.905417,
+            "lookup_ms": 0.038959,
+            "overview_ms": 0.092167,
+            "total_ms": 2.455458
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "verdict": "review",
+          "calls": []
+        },
+        {
+          "ms": 8.044542,
+          "peak_rss_bytes": 10944512,
+          "peak_footprint_bytes": 3801616,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.000291,
+            "index_ms": 1.934583,
+            "lookup_ms": 0.039166,
+            "overview_ms": 0.093041,
+            "total_ms": 2.510333
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "verdict": "review",
+          "calls": []
+        },
+        {
+          "ms": 7.869792,
+          "peak_rss_bytes": 10944512,
+          "peak_footprint_bytes": 3785232,
+          "ok": true,
+          "cache_hit": true,
+          "timings": {
+            "extract_ms": 0.000292,
+            "index_ms": 1.830375,
+            "lookup_ms": 0.041167,
+            "overview_ms": 0.092167,
+            "total_ms": 2.396958
+          },
+          "decoder": "hardware",
+          "frame_count": 240,
+          "duration_s": 10.0,
+          "verdict": "review",
+          "calls": []
+        }
+      ]
+    }
+  }
+}
