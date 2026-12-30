@@ -26,6 +26,8 @@
 
 `verify --auto` では `data.timings` に要約、簡易照合、再確認の時間を `summary_ms`、`fast_check_ms`、`refine_ms` として記録します。読み込みや根拠画像の保存も含めて比べるには `total_ms` を使います。同じ指示書で `data.automation.resolved` に入った条件とその根拠画像を見比べてください。保留の減少だけでは正しく判定できたかは分かりません。
 
+`data.calls[].inference.sequences` が 2 のときは、要約と初回の照合をまとめて実行しています。この呼び出しの時間は `fast_check_ms` に含め、画像は一度だけ数えます。`generated_tokens` は両方の回答の合計トークン数、`generation_steps` は生成処理の反復回数です。両方の回答を生成している間は、1回の処理でそれぞれ1トークンずつ生成できます。`prefix_tokens_reused` は別の呼び出しから再利用した分だけを数えます。
+
 初回だけ追跡に時間がかかるときは、`data.timings` の `vision_setup_ms`（起動確認と検出器の準備）、`vision_first_ms`（動画の最初の1コマの検出）、`vision_total_ms`（最初の1コマを含む検出時間の合計）を確認します。検出は索引の作成と並行して進むので、これらを合計時間に足すと重複します。`data.calls[].inference.prefix_tokens_reused` は、要約と照合の入力が一致して処理を省けた先頭のトークン数です。
 
 追跡の初回に、別プロセスで空の画像を使ってVisionの起動を確認します。400ミリ秒を過ぎても応答がない場合は、以降の追跡でCPUを優先し、`vision_cpu_fallback` に `true` を記録します。400ミリ秒は起動確認の待ち時間です。動画全体の処理時間は、コマ数やMacの負荷によって変わります。

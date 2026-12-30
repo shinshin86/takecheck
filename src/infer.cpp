@@ -199,6 +199,61 @@ struct Engine {
         }
         flush(true);
     }
+    struct Output {
+        unique_ptr<llama_sampler, decltype(&llama_sampler_free)> sampler;
+        vector<llama_token> question;
+        string text;
+        int limit, generated = 0, row = -1;
+        llama_pos pos = 0;
+        bool done = false;
+
+        Output(const llama_vocab *vocab, const J &task)
+            : sampler(owned<llama_sampler_free>(llama_sampler_chain_init(llama_sampler_chain_default_params()))),
+              limit(task.at("limit")) {
+            string grammar = task.at("grammar");
+            auto constraint = llama_sampler_init_grammar(vocab, grammar.c_str(), "root");
+            if (!constraint)
+                fail(5, "grammar", "出力形式を初期化できません");
+            llama_sampler_chain_add(sampler.get(), constraint);
+            llama_sampler_chain_add(sampler.get(), llama_sampler_init_greedy());
+        }
+        void append(llama_batch_ext *batch, int seq, llama_token tok) {
+            row = llama_batch_ext_add_token(batch, seq, tok);
+            if (row < 0 || !llama_batch_ext_set_pos(batch, row, &pos))
+                fail(5, "position", "入力の位置を設定できません");
+            ++pos;
+        }
+        void selectLogits(llama_batch_ext *batch) const {
+            if (!llama_batch_ext_set_output_logits(batch, row, true))
+                fail(5, "evaluation", "生成候補を取得できません");
+        }
+        llama_token sample(llama_context *ctx, const llama_vocab *vocab, Profile &stats) {
+            const float *logits = llama_get_logits_ith(ctx, row);
+            if (!logits)
+                fail(5, "generation", "生成候補を取得できません");
+            Timer timer;
+            auto constraint = llama_sampler_chain_get(sampler.get(), 0);
+            auto tok = greedyPrefix({logits, size_t(llama_vocab_n_tokens(vocab))},
+                                    [&](auto *list) { llama_sampler_apply(constraint, list); });
+            if (tok == LLAMA_TOKEN_NULL)
+                tok = llama_sampler_sample(sampler.get(), ctx, row);
+            else
+                llama_sampler_accept(sampler.get(), tok);
+            stats.sampling += timer.ms();
+            if (!llama_vocab_is_eog(vocab, tok)) {
+                char piece[1024];
+                int len = llama_token_to_piece(vocab, tok, piece, sizeof piece, 0, false);
+                if (len < 0)
+                    fail(5, "piece", "トークンを復元できません");
+                text.append(piece, len);
+                done = !text.empty() && (text.back() == '}' || text.back() == ']') && J::accept(text);
+            }
+            ++generated;
+            if (!done && (generated >= limit || llama_vocab_is_eog(vocab, tok)))
+                fail(5, "invalid_response", "応答が途中で終了しました");
+            return tok;
+        }
+    };
     J generate(const J &req, span<const uint8_t> rgb) {
         Timer timer;
         Profile stats;
@@ -217,7 +272,7 @@ struct Engine {
         bool video = req.value("video", false) && frames.size() > 1;
         string prefix;
         bool share = reuse && packed && !video && pressure == 1 && req.value("share_prefix", false);
-        if (share && frames.size() > 4)
+        if (share && frames.size() > 4 && !req.contains("summary"))
             prefix = digest(scope + frames.dump() + digest({reinterpret_cast<const char *>(rgb.data()), rgb.size()}));
         bool continuation = false;
         J pairs = J::array();
@@ -286,89 +341,118 @@ struct Engine {
             mtmd_bitmap_set_id(bitmap, key.c_str());
         }
         double loaded = timer.ms();
-        auto question = req.at("question").get<string>();
-        for (char &c : question)
-            if (c == '<')
-                c = ' ';
-        prompt += question + "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n";
+        auto suffix = [](const J &task) {
+            string question = task.at("question");
+            replace(question.begin(), question.end(), '<', ' ');
+            return question + "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n";
+        };
+        auto vocab = llama_model_get_vocab(model);
+        // Only system text, frame labels and image embeddings are shared. Each
+        // branch owns its question, positions, recurrent state and grammar.
+        vector<Output> outputs;
+        outputs.emplace_back(vocab, req);
+        if (req.contains("summary") && share && frames.size() > 4) {
+            outputs.emplace_back(vocab, req.at("summary"));
+            size_t count = 0;
+            for (size_t i = 0; i < outputs.size(); ++i) {
+                auto text = suffix(i ? req.at("summary") : req);
+                auto &ids = outputs[i].question;
+                ids.resize(llama_n_ubatch(ctx));
+                int n = llama_tokenize(vocab, text.data(), text.size(), ids.data(), ids.size(), false, true);
+                if (n <= 0 || (count += n) > llama_n_ubatch(ctx)) {
+                    outputs.pop_back();
+                    break;
+                }
+                ids.resize(n);
+            }
+        }
+        const bool paired = outputs.size() == 2;
+        if (!paired)
+            prompt += suffix(req);
         mtmd_input_text input{prompt.c_str(), prompt.size(), false, true};
         if (mtmd_tokenize(vision, chunks.get(), &input, refs.data(), refs.size()))
             fail(5, "tokenize", "画像とテキストを対応付けられません");
-        int tokens = mtmd_helper_get_n_tokens(chunks.get()), limit = req.value("limit", 384);
+        int tokens = mtmd_helper_get_n_tokens(chunks.get());
+        int limit = 0;
+        for (auto &out : outputs) {
+            if (paired)
+                tokens += out.question.size();
+            limit += out.limit;
+        }
         if (tokens + limit > int(llama_n_ctx(ctx)))
             fail(5, "context_full", "入力が長すぎます", "短い区間に分けてください");
         llama_pos pos = 0;
         double prepared = timer.ms();
-        prefill(chunks.get(), pos, stats, prefix, share && frames.size() == 1 &&
+        prefill(chunks.get(), pos, stats, paired ? "" : prefix, share && frames.size() == 1 &&
                 tokens + limit + llama_n_ubatch(ctx) <= llama_n_ctx(ctx));
+        auto batch = owned<llama_batch_ext_free>(llama_batch_ext_init(ctx));
+        outputs[0].pos = pos;
+        if (paired) {
+            llama_memory_seq_cp(llama_get_memory(ctx), 0, 1, -1, -1);
+            outputs[1].pos = pos;
+            for (size_t i = 0; i < outputs.size(); ++i) {
+                auto &out = outputs[i];
+                for (auto tok : out.question)
+                    out.append(batch.get(), i, tok);
+                out.selectLogits(batch.get());
+            }
+            if (llama_process(ctx, LLAMA_PROCESS_TYPE_DECODE, batch.get()))
+                fail(5, "evaluation", "質問の評価に失敗しました");
+            ++stats.batches;
+        }
         llama_synchronize(ctx);
         double evaluation = timer.ms();
-        auto vocab = llama_model_get_vocab(model);
-        auto sam = owned<llama_sampler_free>(llama_sampler_chain_init(llama_sampler_chain_default_params()));
-        string grammar = req.at("grammar").get<string>();
-        auto constraint = llama_sampler_init_grammar(vocab, grammar.c_str(), "root");
-        if (!constraint)
-            fail(5, "grammar", "出力形式を初期化できません");
-        llama_sampler_chain_add(sam.get(), constraint);
-        llama_sampler_chain_add(sam.get(), llama_sampler_init_greedy());
-        auto batch = owned<llama_batch_ext_free>(llama_batch_ext_init(ctx));
-        string output;
-        int generated = 0;
-        for (; generated < limit; generated++) {
-            const float *logits = llama_get_logits_ith(ctx, -1);
-            if (!logits)
-                fail(5, "generation", "生成候補を取得できません");
-            Timer sampler;
-            auto tok = greedyPrefix({logits, size_t(llama_vocab_n_tokens(vocab))},
-                                    [&](auto *list) { llama_sampler_apply(constraint, list); });
-            if (tok == LLAMA_TOKEN_NULL)
-                tok = llama_sampler_sample(sam.get(), ctx, -1);
-            else
-                llama_sampler_accept(sam.get(), tok);
-            stats.sampling += sampler.ms();
-            if (llama_vocab_is_eog(vocab, tok))
-                break;
-            char piece[1024];
-            int len = llama_token_to_piece(vocab, tok, piece, sizeof piece, 0, false);
-            if (len < 0)
-                fail(5, "piece", "トークンを復元できません");
-            output.append(piece, len);
-            if (!output.empty() && (output.back() == '}' || output.back() == ']') && J::accept(output))
-                break;
+        int generated = 0, steps = 0;
+        for (;;) {
             llama_batch_ext_clear(batch.get());
-            int i = llama_batch_ext_add_token(batch.get(), 0, tok);
-            llama_batch_ext_set_pos(batch.get(), i, &pos);
-            pos++;
-            llama_batch_ext_set_output_logits(batch.get(), i, true);
+            bool more = false;
+            for (size_t i = 0; i < outputs.size(); ++i) {
+                auto &out = outputs[i];
+                if (out.done)
+                    continue;
+                ++generated;
+                auto tok = out.sample(ctx, vocab, stats);
+                if (!out.done) {
+                    out.append(batch.get(), i, tok);
+                    out.selectLogits(batch.get());
+                    more = true;
+                }
+            }
+            ++steps;
+            if (!more)
+                break;
             if (llama_process(ctx, LLAMA_PROCESS_TYPE_DECODE, batch.get()))
                 fail(5, "generation", "生成に失敗しました");
         }
-        if (generated >= limit || !J::accept(output))
-            fail(5, "invalid_response", "応答が途中で終了しました");
         // Wall time at API boundaries. Avoid adding Metal fences between
         // batches. Pending GPU work may be charged to the next blocking API.
         const double generation = timer.ms() - evaluation;
-        return {{"answer", J::parse(output)},
-                {"inference",
-                 {{"vision_and_prefill_ms", evaluation},
-                  {"setup_ms", setup},
-                  {"image_load_ms", loaded - setup},
-                  {"prepare_ms", prepared - loaded},
-                  {"vision_ms", stats.vision},
-                  {"prefill_ms", evaluation - prepared - stats.vision},
-                  {"generation_ms", generation},
-                  {"sampling_ms", stats.sampling},
-                  {"image_chunks", stats.chunks},
-                  {"vision_cache_hits", stats.hits},
-                  {"prefix_tokens_reused", stats.reused},
-                  {"vision_cache_bytes", featureBytes},
-                  {"rgb_bytes", req.value("rgb_bytes", size_t(0))},
-                  {"temporal_pairs", pairs},
-                  {"image_tokens", stats.imageTokens},
-                  {"prefill_batches", stats.batches},
-                  {"input_tokens", tokens},
-                  {"generated_tokens", generated + 1},
-                  {"images", refs.size()}}}};
+        J result = {{"answer", J::parse(outputs[0].text)},
+                    {"inference",
+                     {{"vision_and_prefill_ms", evaluation},
+                      {"setup_ms", setup},
+                      {"image_load_ms", loaded - setup},
+                      {"prepare_ms", prepared - loaded},
+                      {"vision_ms", stats.vision},
+                      {"prefill_ms", evaluation - prepared - stats.vision},
+                      {"generation_ms", generation},
+                      {"sampling_ms", stats.sampling},
+                      {"image_chunks", stats.chunks},
+                      {"vision_cache_hits", stats.hits},
+                      {"prefix_tokens_reused", stats.reused},
+                      {"vision_cache_bytes", featureBytes},
+                      {"rgb_bytes", req.value("rgb_bytes", size_t(0))},
+                      {"temporal_pairs", pairs},
+                      {"image_tokens", stats.imageTokens},
+                      {"prefill_batches", stats.batches},
+                      {"input_tokens", tokens},
+                      {"generated_tokens", generated},
+                      {"generation_steps", steps},
+                      {"sequences", outputs.size()},
+                      {"images", refs.size()}}}};
+        if (paired)
+            result["summary"] = J::parse(outputs[1].text);
+        return result;
     }
 };
 } // namespace

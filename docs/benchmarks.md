@@ -28,6 +28,8 @@ The timing fields below describe the current CLI. The performance tables come fr
 
 For `verify --auto`, `data.timings` breaks down the summary, first pass and follow-up work into `summary_ms`, `fast_check_ms` and `refine_ms`. Use `total_ms` to include reading the video and saving evidence. For the same prompt, inspect the frames behind the conditions in `data.automation.resolved`. A lower count of pending checks alone cannot tell you whether the decisions improved.
 
+When `data.calls[].inference.sequences` is 2, the summary and the first check share one request. Its time counts toward `fast_check_ms` and its images count once. `generated_tokens` counts tokens across both responses. `generation_steps` counts decoding iterations, each of which can produce one token per active response. `prefix_tokens_reused` counts reuse across requests only.
+
 For a slow first tracking run, examine `vision_setup_ms` for the startup probe and detector setup, `vision_first_ms` for the first frame, and `vision_total_ms` for all detection work including that frame. Detection overlaps indexing, so adding those times to the total would count work twice. `data.calls[].inference.prefix_tokens_reused` counts matching tokens at the start of the summary and verification inputs that the worker reused.
 
 A separate process probes Vision with a blank image. If it has not responded after 400 ms, TakeCheck prefers CPU detection for subsequent tracking and sets `vision_cpu_fallback` to `true`. This timeout applies only to the probe. Clip length and system load affect total time.

@@ -24,6 +24,12 @@ const string observeGrammar =
     grammarBase;
 const string briefGrammar = R"g(root ::= "[" str "]"
 )g" + grammarBase;
+const string actionQuestion = "画像は時間順です。誰が何をしたか、最も重要な動作を日本語一文で簡潔に。"
+                              "道具と接触相手に注目。見えないことや意図は推測しない。";
+bool validAction(const J &answer) {
+    return answer.is_array() && answer.size() == 1 && answer[0].is_string() &&
+           answer[0].get_ref<const string &>().find_first_not_of(" ]:.-_?") != string::npos;
+}
 const string foregroundGrammar =
     R"g(root ::= "{\"subject\":" str ",\"framing\":" str ",\"uncertain\":" str "}"
 )g" + grammarBase;
@@ -57,7 +63,7 @@ struct Pipeline {
     J trackingSamples = nullptr;
     map<int, transition::Eyes> eyes{};
     J ask(vector<int> ids, string question, string grammar, int limit, function<bool(const J &)> validate,
-          int videoEdge = 0, J *foreground = nullptr, int stillEdge = 0) {
+          int videoEdge = 0, J *foreground = nullptr, int stillEdge = 0, string *summary = nullptr) {
         J images = J::array();
         auto pairs = videoEdge ? temporalPairs(job.idx, ids) : vector<bool>(ids.size());
         vector<uint8_t> rgb;
@@ -129,6 +135,8 @@ struct Pipeline {
                              {"question", question},
                              {"grammar", grammar},
                              {"limit", limit}};
+                if (summary && !pass)
+                    request["summary"] = {{"question", actionQuestion}, {"grammar", briefGrammar}, {"limit", 88}};
                 J response;
                 if (job.opts.cmd != "describe" && sheet.is_null() && memoryPressure() < 4) {
                     // The RGB buffer outlives the future, even on sheet failure.
@@ -140,6 +148,11 @@ struct Pipeline {
                 }
                 auto answer = response.at("answer");
                 response.erase("answer");
+                if (summary && response.contains("summary")) {
+                    if (validAction(response["summary"]))
+                        *summary = response["summary"][0];
+                    response.erase("summary");
+                }
                 calls.push_back(response);
                 if (validate(answer))
                     return answer;
@@ -491,7 +504,7 @@ void guardVisual(J &c, size_t viewed, size_t total, bool exact, bool fast) {
         guardAction(c);
 }
 J judge(Pipeline &pipe, const J &analysis, const vector<string> &units,
-        optional<vector<pose::Sample>> &poses) {
+        optional<vector<pose::Sample>> &poses, string *summary = nullptr) {
     auto &job = pipe.job;
     auto &x = job.idx;
     vector<int> ids = job.opts.fast ? analysis.at("tracking").at("keyframes") : analysis.at("observed_frames");
@@ -630,8 +643,9 @@ J judge(Pipeline &pipe, const J &analysis, const vector<string> &units,
         };
         J answers;
         try {
+            bool sameViews = summary && pipe.calls.empty() && allowed == ids && allowed.size() > 4;
             answers = pipe.ask(allowed, question, checkGrammar(batch, allowed),
-                               96 * batch.size() + 32, valid);
+                               96 * batch.size() + 32, valid, 0, nullptr, 0, sameViews ? summary : nullptr);
         } catch (const Error &e) {
             if (e.code != "invalid_evidence")
                 throw;
@@ -1126,7 +1140,8 @@ J measuredAnalysis(Pipeline &pipe, vector<pose::Sample> &poses) {
             {"tracking", std::move(result)}};
 }
 // Keep the description independent of verification prompts and stored paths.
-bool summarizeTracking(Pipeline &pipe, J &analysis, const Path &path) {
+bool summarizeTracking(Pipeline &pipe, J &analysis, const Path &path,
+                       const function<void(string &)> &checkTogether) {
     auto &job = pipe.job;
     auto &tracking = analysis.at("tracking");
     const auto &events = tracking.at("events");
@@ -1154,12 +1169,14 @@ bool summarizeTracking(Pipeline &pipe, J &analysis, const Path &path) {
     auto text = cached(path, job.opts.refresh);
     bool hit = text.is_object() && text.value("frames", vector<int>{}) == ids && text.contains("summary");
     if (!hit) {
-        string question = "画像は時間順です。誰が何をしたか、最も重要な動作を日本語一文で簡潔に。"
-                          "道具と接触相手に注目。見えないことや意図は推測しない。";
-        auto reply = pipe.ask(ids, question, briefGrammar, 88, [](const J &a) {
-            return a.at(0).get<string>().find_first_not_of(" ]:.-_?") != string::npos;
-        }, 0, nullptr, 320);
-        text = {{"frames", ids}, {"summary", reply[0]}};
+        string summary;
+        if (job.opts.automatic && ids.size() > 4 && memoryPressure() == 1)
+            checkTogether(summary);
+        // Older workers, cached checks and exact-frame requests have no
+        // simultaneous summary. Keep the standalone prompt identical.
+        if (summary.empty())
+            summary = pipe.ask(ids, actionQuestion, briefGrammar, 88, validAction, 0, nullptr, 320)[0];
+        text = {{"frames", ids}, {"summary", summary}};
         job.validate();
         if (analysis["tracking"]["complete"] == true)
             storeResult(path, text);
@@ -1201,11 +1218,27 @@ J one(Options o, Path p, const string &prompt, const vector<string> &units, vect
     if (quick)
         pipe.sheet = {{"path", analysis.at("tracking").at("overview")}};
     bool trackHit = obsHit;
+    J checks;
+    bool checkHit = false;
+    double checkMs = 0;
+    auto runChecks = [&](string *summary) {
+        Timer checking;
+        checks = cached(verification, o.refresh || !trackHit);
+        checkHit = !checks.is_null();
+        if (!checkHit) {
+            checks = judge(pipe, analysis, units, pipe.poses, summary);
+            job.validate();
+            if (job.warnings.empty())
+                storeResult(verification, checks);
+        }
+        checkMs = checking.ms();
+    };
     if (o.track || o.automatic) {
         Timer summary;
         auto action = base.parent_path() / digest(actionRevision + LLAMA_REV + manifestText);
-        obsHit = summarizeTracking(pipe, analysis, action / "observations.json") && obsHit;
-        job.timings["summary_ms"] = summary.ms();
+        obsHit = summarizeTracking(pipe, analysis, action / "observations.json",
+                                   [&](string &text) { runChecks(&text); }) && obsHit;
+        job.timings["summary_ms"] = summary.ms() - checkMs;
     }
     if (!quick && !obsHit) {
         analysis = observations(pipe, job.root / (o.fast ? "preview-selection.json" : "selection.json"));
@@ -1236,18 +1269,11 @@ J one(Options o, Path p, const string &prompt, const vector<string> &units, vect
         atomicWrite(timeline, analysis["timeline"].dump());
     atomicWrite(report, response("analyze", j, job.warnings).dump());
     if (o.cmd == "verify") {
-        Timer checking;
-        J checks = cached(verification, o.refresh || !trackHit);
-        bool checkHit = !checks.is_null();
+        if (checks.is_null())
+            runChecks(nullptr);
         j["cache_hit"] = checkHit;
-        if (checks.is_null()) {
-            checks = judge(pipe, analysis, units, pipe.poses);
-            job.validate();
-            if (job.warnings.empty())
-                storeResult(verification, checks);
-        }
         if (o.automatic) {
-            job.timings["fast_check_ms"] = checking.ms();
+            job.timings["fast_check_ms"] = checkMs;
             j["automation"] = refinePending(pipe, checks, base, o.refresh || !trackHit);
             j["automation"]["fast_hit"] = checkHit;
             j["cache_hit"] = obsHit && checkHit && j["automation"]["refine_hit"] == true;
