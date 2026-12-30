@@ -189,6 +189,8 @@ If the only event is a large head turn, TakeCheck can summarize it from the subj
 
 A few extra images cannot prove that something never happened or held throughout the clip. Subjective impressions and out-of-range timestamps may also stay unresolved. Look for `refinement_skip` to learn why a second pass was skipped.
 
+When the summary and the first check use the same frames, `--auto` can send the images once and generate both responses in one model call. Only the check sees the prompt file. The worker can still process them separately, for example when memory is tight.
+
 `--auto` can reuse a summary from `analyze --track` and checks from `verify --fast` for the same video and prompt. Use `--auto` and `--fast` separately. A long list of pending conditions can make automatic review slower than a standard `verify` run.
 
 ### Run each step separately

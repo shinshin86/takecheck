@@ -54,6 +54,35 @@ const transition=turn.checks.find(c=>c.quote.includes('背景'))
 assert.equal(transition.verdict,'match')
 assert.deepEqual(transition.evidence.map(f=>f.frame),[74,75])
 assert.notEqual(turn.checks.find(c=>c.quote.includes('四角')).verdict,'mismatch')
+// The action description must not see either directional claim, even
+// when the decoder shares the entire image prefix between two sequences.
+const clip='fixtures/turn.mp4'
+const reverse=dir+'/reverse.txt'
+fs.writeFileSync(reverse,fs.readFileSync('fixtures/turn.txt','utf8').replace('右','左'))
+const paired=prompt=>run('verify',clip,'--auto','--prompt',prompt,'--refresh')
+const right=paired('fixtures/turn.txt'),left=paired(reverse)
+assert.equal(right.summary,left.summary)
+for(const d of [right,left]){
+ const {inference:i,resources}=d.calls[0]
+ assert(!d.cache_hit && !d.automation.fast_hit)
+ assert.equal(d.checks.length,2)
+ assert.deepEqual(d.checks.find(c=>c.quote.includes('背景')).evidence.map(f=>f.frame),[74,75])
+ if(resources.pressure===1 && d.tracking.keyframes.length>4){
+  assert.equal(i.sequences,2)
+  assert.equal(i.images,d.tracking.keyframes.length)
+  assert(i.generation_steps<i.generated_tokens)
+  assert.equal(i.prefix_tokens_reused,0)
+  assert(i.vision_cache_hits<i.image_chunks)
+ }
+}
+assert.equal(run('analyze',clip,'--track').summary,left.summary)
+assert.equal(run('analyze',clip,'--track','--refresh').summary,left.summary)
+const cachedFast=run('verify',clip,'--fast','--prompt',reverse)
+assert(cachedFast.cache_hit && cachedFast.calls.length===0)
+for(const c of cachedFast.checks){
+ const final=left.checks.find(x=>x.id===c.id)
+ assert.equal(c.verdict,final.initial?.verdict??final.verdict)
+}
 const mixed=run('verify','fixtures/reference.mp4','--prompt','fixtures/red.txt')
 assert.equal(mixed.verdict,'review')
 console.log('mixed colours, exact transition and direction guard OK')
@@ -158,15 +187,19 @@ assert(challenge('--auto').cache_hit)
 for(let pass=0;pass<2;pass++){
  const fresh=challenge('--auto','--refresh')
  assert(!fresh.cache_hit && !fresh.automation.fast_hit)
- const [summary,check]=fresh.calls
- assert.equal(summary.inference.prefix_tokens_reused,0)
+ const [initialCall]=fresh.calls
+ assert.equal(initialCall.inference.prefix_tokens_reused,0)
  // Solid colour frames can have identical pixels even within one call.
- assert(summary.inference.vision_cache_hits<summary.inference.image_chunks)
+ assert(initialCall.inference.vision_cache_hits<initialCall.inference.image_chunks)
  assert.deepEqual(fresh.automation.resolved,[])
- if(summary.resources.pressure===1 && check.resources.pressure===1 && summary.pid===check.pid &&
-    summary.inference.images>4 && summary.inference.images===check.inference.images){
-  assert.equal(check.inference.vision_cache_hits,check.inference.image_chunks)
-  if(summary.inference.image_tokens>=512)assert.equal(check.inference.prefix_tokens_reused,512)
+ // A time-anchored request can precede the two full sets of keyframes.
+ const full=fresh.calls.filter(c=>c.inference.images===fresh.tracking.keyframes.length)
+ if(fresh.tracking.keyframes.length>4 && fresh.calls.every(c=>c.resources.pressure===1 && c.pid===initialCall.pid)){
+  assert.equal(full.length,2)
+  const [first,next]=full.map(c=>c.inference)
+  assert.equal(first.prefix_tokens_reused,0)
+  assert.equal(next.vision_cache_hits,next.image_chunks)
+  if(first.image_tokens>=512)assert.equal(next.prefix_tokens_reused,512)
  }
  const evidence=d=>d.checks.map(c=>[c.id,c.verdict,c.reason,c.evidence.map(f=>[f.frame,f.pts])])
  assert.deepEqual(evidence(fresh),evidence(result))
