@@ -75,7 +75,7 @@ configure_file(src/manifest.hpp.in manifest.hpp @ONLY)
 target_include_directories(takecheck PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
 
 install(TARGETS takecheck RUNTIME DESTINATION bin COMPONENT TakeCheck)
-install(FILES models.json docs/dependencies.md DESTINATION share/takecheck COMPONENT TakeCheck)
+install(FILES models.json docs/dependencies.md docs/dependencies.ja.md DESTINATION share/takecheck COMPONENT TakeCheck)
 install(DIRECTORY docs/licenses DESTINATION share/takecheck COMPONENT TakeCheck)
 
 if(BUILD_TESTING)
